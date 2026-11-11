@@ -1,0 +1,2404 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassyPizza 786 — Admin Management Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#e51b24',
+                            600: '#dc2626',
+                            700: '#b91c1c'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .sidebar-link { transition: all .15s ease-in-out; }
+        .sidebar-link.active { background-color: #f1f5f9; color: #e51b24; font-weight: 700; border-right: 3px solid #e51b24; }
+        .dribbble-table th { background-color: #ffffff; color: #64748b; font-weight: 600; font-size: 12px; letter-spacing: 0.01em; border-bottom: 1px solid #e2e8f0; border-top: 1px solid #e2e8f0; }
+        .dribbble-table td { border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #334155; }
+        .dribbble-table tr:hover td { background-color: #f8fafc; }
+    </style>
+</head>
+<body x-data="adminApp()" x-init="init()" class="h-screen flex flex-col bg-[#f8fafc] text-slate-800 antialiased overflow-hidden">
+
+<!-- ═══════════════════════════ ADMIN LOGIN OVERLAY ═══════════════════════════ -->
+<div x-show="!isAuthenticated" x-cloak class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white shadow-lg shadow-primary-500/30">
+                <i data-lucide="shield-check" class="w-8 h-8"></i>
+            </div>
+            <h2 class="font-display font-black text-2xl text-slate-900 tracking-tight">Admin Sign In</h2>
+            <p class="text-xs text-slate-500">ClassyPizza 786 Management Portal</p>
+        </div>
+
+        <form @submit.prevent="adminLogin()" class="space-y-4">
+            <div x-show="loginError" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold" x-text="loginError"></div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Admin Email</label>
+                <div class="relative">
+                    <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input type="email" x-model="loginForm.email" required placeholder="admin@classypizza786.com"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                <div class="relative">
+                    <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input :type="showLoginPassword ? 'text' : 'password'" x-model="loginForm.password" required placeholder="••••••••"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                    <button type="button" @click="showLoginPassword = !showLoginPassword" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600">
+                        <i :data-lucide="showLoginPassword ? 'eye-off' : 'eye'" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" :disabled="isLoggingIn"
+                class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl shadow-md shadow-primary-600/30 transition flex items-center justify-center gap-2 text-sm disabled:opacity-50">
+                <span x-show="!isLoggingIn">Sign In to Dashboard</span>
+                <span x-show="isLoggingIn" class="flex items-center gap-2">
+                    <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                    Authenticating...
+                </span>
+            </button>
+
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                <p class="text-[11px] text-slate-500">Default Credentials:</p>
+                <p class="text-[11px] font-mono text-slate-700 font-semibold mt-0.5">admin@classypizza786.com / admin123</p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ TOPBAR (LIGHT LUXURY) ═══════════════════════════ -->
+<header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+    <div class="flex items-center gap-4">
+        <a href="/" target="_blank" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white shadow-sm shadow-primary-500/20">
+                <i data-lucide="pizza" class="w-5 h-5"></i>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+                <span class="font-display font-black text-xl tracking-tight text-slate-900">ClassyPizza 786</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary-50 text-primary-600 border border-primary-100 font-bold uppercase tracking-wider">Admin</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-4">
+        <a href="/" target="_blank" class="text-xs bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-lg transition-all shadow-sm flex items-center gap-2">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>View Store</span>
+        </a>
+
+        <!-- Admin User Pill & Logout -->
+        <div x-show="isAuthenticated" class="flex items-center gap-2 pl-2 border-l border-slate-200">
+            <button @click="currentTab = 'profile'; fetchAdminProfile(); refreshLucide()" class="flex items-center gap-2 hover:bg-slate-50 px-2 py-1.5 rounded-lg transition text-left">
+                <div class="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-xs">
+                    <span x-text="currentAdmin.name ? currentAdmin.name.charAt(0).toUpperCase() : 'A'"></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="text-xs font-bold text-slate-800 leading-tight" x-text="currentAdmin.name || 'Admin'"></div>
+                    <div class="text-[10px] text-slate-500" x-text="currentAdmin.role || 'Administrator'"></div>
+                </div>
+            </button>
+            <button @click="adminLogout()" title="Logout" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="flex flex-1 overflow-hidden">
+
+    <!-- ═══════════════════════════ SIDEBAR (CLEAN WHITE) ═══════════════════════════ -->
+    <aside class="w-56 bg-white border-r border-slate-200 flex flex-col shrink-0 shadow-[1px_0_4px_rgba(0,0,0,0.01)] h-full overflow-hidden select-none">
+        <nav class="p-2.5 space-y-1">
+            <button @click="currentTab = 'dashboard'; refreshLucide()"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'dashboard' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button @click="currentTab = 'orders'; fetchOrders(); refreshLucide()"
+                class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'orders' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>Orders</span>
+                </div>
+                <span x-show="stats.pending_orders > 0" x-text="stats.pending_orders"
+                    class="bg-primary-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full shadow-sm"></span>
+            </button>
+
+            <button @click="currentTab = 'customers'; fetchRepeatCustomers(); refreshLucide()"
+                class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'customers' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Repeat Customers</span>
+                </div>
+                <span x-show="stats.high_value_customers > 0" x-text="`${stats.high_value_customers} VIP`"
+                    class="bg-amber-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm"></span>
+            </button>
+
+            <button @click="currentTab = 'menu'; fetchMenu(); refreshLucide()"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'menu' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <i data-lucide="utensils" class="w-4 h-4"></i>
+                <span>Menu</span>
+            </button>
+
+            <button @click="currentTab = 'categories'; fetchCategories(); refreshLucide()"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'categories' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <i data-lucide="folder-tree" class="w-4 h-4"></i>
+                <span>Categories</span>
+            </button>
+
+            <button @click="currentTab = 'offers'; fetchOffers(); refreshLucide()"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'offers' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Offers & Specials</span>
+            </button>
+
+            <button @click="currentTab = 'coupons'; fetchCoupons(); refreshLucide()"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'coupons' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+                <span>Coupons</span>
+            </button>
+
+            <button @click="currentTab = 'settings'; fetchSettings(); refreshLucide()"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'settings' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <i data-lucide="settings" class="w-4 h-4"></i>
+                <span>Store & Socials</span>
+            </button>
+
+            <button @click="currentTab = 'profile'; fetchAdminProfile(); refreshLucide()"
+                class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold sidebar-link"
+                :class="currentTab === 'profile' ? 'active' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'">
+                <i data-lucide="user-cog" class="w-4 h-4"></i>
+                <span>Admin Profile</span>
+            </button>
+        </nav>
+
+        <!-- Store Location Footer -->
+        <div class="p-3 border-t border-slate-100 text-xs text-slate-500 bg-slate-50/50">
+            <div class="text-slate-800 font-bold mb-0.5 truncate">ClassyPizza 786</div>
+            <div class="text-[11px] truncate">Calgary, AB • Canada</div>
+            <div class="text-primary-600 font-semibold mt-1 flex items-center gap-1.5 text-[11px]">
+                <i data-lucide="phone-call" class="w-3 h-3"></i>
+                <span class="truncate">+1 (587) 601-5186</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
+    <main class="flex-1 overflow-y-auto p-8">
+
+        <!-- ────────────────── 1. DASHBOARD TAB (MEANINGFUL ANALYTICS & FILTERING) ────────────────── -->
+        <div x-show="currentTab === 'dashboard'" x-cloak class="space-y-6">
+            <!-- Header with Date Filter -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900">Dashboard</h2>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <!-- Date Range Filter -->
+                    <div class="flex items-center bg-white border border-slate-200 rounded-lg p-1 shadow-sm text-xs">
+                        <button @click="dashboardRange = 'today'" :class="dashboardRange === 'today' ? 'bg-slate-900 text-white font-bold' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-md transition">Today</button>
+                        <button @click="dashboardRange = 'week'" :class="dashboardRange === 'week' ? 'bg-slate-900 text-white font-bold' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-md transition">This Week</button>
+                        <button @click="dashboardRange = 'month'" :class="dashboardRange === 'month' ? 'bg-slate-900 text-white font-bold' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-md transition">This Month</button>
+                        <button @click="dashboardRange = 'all'" :class="dashboardRange === 'all' ? 'bg-slate-900 text-white font-bold' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-md transition">All Time</button>
+                    </div>
+
+                    <button @click="refreshAll()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold rounded-lg text-slate-700 shadow-sm flex items-center gap-1.5 transition">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-500"></i>
+                        <span>Sync</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Meaningful Stats Metric Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Total Revenue -->
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Total Revenue</span>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="font-display font-black text-2xl text-slate-900 mt-3" x-text="`CA$${dashboardMetrics.revenue.toFixed(2)}`"></div>
+                    <div class="flex items-center gap-1 text-[11px] text-emerald-600 font-semibold mt-1">
+                        <i data-lucide="trending-up" class="w-3 h-3"></i>
+                        <span x-text="`${dashboardMetrics.completedCount} orders completed`"></span>
+                    </div>
+                </div>
+
+                <!-- Total Orders -->
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Orders Placed</span>
+                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="font-display font-black text-2xl text-slate-900 mt-3" x-text="dashboardMetrics.orderCount"></div>
+                    <div class="flex items-center gap-1 text-[11px] text-slate-500 mt-1">
+                        <span class="font-semibold text-amber-600" x-text="`${dashboardMetrics.pendingCount} pending confirmation`"></span>
+                    </div>
+                </div>
+
+                <!-- Repeat Customer Rate KPI -->
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm cursor-pointer hover:border-primary-400 transition" @click="currentTab='customers'; fetchRepeatCustomers(); refreshLucide()">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Repeat Rate</span>
+                        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="font-display font-black text-2xl text-slate-900 mt-3" x-text="`${stats.repeat_rate || 0}%`"></div>
+                    <div class="text-[11px] text-purple-600 font-semibold mt-1" x-text="`${stats.repeat_customers || 0} repeat customers`"></div>
+                </div>
+
+                <!-- High-Value VIP Customers KPI -->
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm cursor-pointer hover:border-amber-400 transition" @click="currentTab='customers'; customerFilter='high_value'; fetchRepeatCustomers(); refreshLucide()">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">High-Value VIPs</span>
+                        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i data-lucide="crown" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="font-display font-black text-2xl text-slate-900 mt-3" x-text="stats.high_value_customers || 0"></div>
+                    <div class="text-[11px] text-amber-600 font-semibold mt-1">3+ orders &amp; $100+ revenue</div>
+                </div>
+            </div>
+
+            <!-- ORDER PERFORMANCE KPIs ROW -->
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+                    <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                        <i data-lucide="gauge" class="w-4 h-4 text-primary-600"></i>
+                        <span>Order Performance KPIs</span>
+                    </h3>
+                    <span class="text-xs text-slate-500">Real-time fulfillment metrics</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase">Avg Order Value (AOV)</span>
+                        <div class="font-display font-black text-xl text-slate-900 mt-1" x-text="`CA$${dashboardMetrics.aov.toFixed(2)}`"></div>
+                        <span class="text-[10px] text-slate-400">Average ticket size</span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase">Fulfillment Success</span>
+                        <div class="font-display font-black text-xl text-emerald-600 mt-1" x-text="`${stats.completed_rate || 0}%`"></div>
+                        <span class="text-[10px] text-slate-400" x-text="`${stats.delivered_orders || 0} delivered safely`"></span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase">Delivery Share</span>
+                        <div class="font-display font-black text-xl text-blue-600 mt-1" x-text="`${dashboardMetrics.deliveryPct}%`"></div>
+                        <span class="text-[10px] text-slate-400" x-text="`${dashboardMetrics.deliveryCount} delivery orders`"></span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="text-[11px] font-semibold text-slate-500 uppercase">Pickup Share</span>
+                        <div class="font-display font-black text-xl text-indigo-600 mt-1" x-text="`${dashboardMetrics.pickupPct}%`"></div>
+                        <span class="text-[10px] text-slate-400" x-text="`${dashboardMetrics.pickupCount} pickup orders`"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Analytics Row: Delivery Type Breakdown & Quick Stats -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                    <h3 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2">
+                        <i data-lucide="pie-chart" class="w-4 h-4 text-slate-400"></i>
+                        <span>Fulfillment Channels</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-slate-600 flex items-center gap-1.5"><i data-lucide="truck" class="w-3.5 h-3.5 text-blue-500"></i> Home Delivery</span>
+                                <span class="text-slate-900" x-text="`${dashboardMetrics.deliveryCount} orders`"></span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full rounded-full transition-all duration-500" :style="`width: ${dashboardMetrics.deliveryPct}%`"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-slate-600 flex items-center gap-1.5"><i data-lucide="store" class="w-3.5 h-3.5 text-emerald-500"></i> Store Pickup</span>
+                                <span class="text-slate-900" x-text="`${dashboardMetrics.pickupCount} orders`"></span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-full rounded-full transition-all duration-500" :style="`width: ${dashboardMetrics.pickupPct}%`"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-slate-400"></i>
+                            <span>Recent Activity</span>
+                        </h3>
+                        <button @click="currentTab = 'orders'; fetchOrders(); refreshLucide()" class="text-xs font-bold text-primary-600 hover:text-primary-700">View All Orders →</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs dribbble-table">
+                            <thead>
+                                <tr>
+                                    <th class="py-2.5 px-3">Order #</th>
+                                    <th class="py-2.5 px-3">Customer</th>
+                                    <th class="py-2.5 px-3">Channel</th>
+                                    <th class="py-2.5 px-3">Total</th>
+                                    <th class="py-2.5 px-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template x-for="ord in orders.slice(0, 4)" :key="ord.id">
+                                    <tr>
+                                        <td class="py-2.5 px-3 font-mono font-bold text-slate-900" x-text="ord.order_number"></td>
+                                        <td class="py-2.5 px-3 font-medium text-slate-800" x-text="ord.customer_name"></td>
+                                        <td class="py-2.5 px-3 capitalize text-slate-600" x-text="ord.delivery_type"></td>
+                                        <td class="py-2.5 px-3 font-mono font-bold text-slate-900" x-text="`CA$${parseFloat(ord.total).toFixed(2)}`"></td>
+                                        <td class="py-2.5 px-3">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                                                :class="{
+                                                    'bg-amber-50 text-amber-700 border border-amber-200': ord.status === 'pending',
+                                                    'bg-blue-50 text-blue-700 border border-blue-200': ord.status === 'preparing',
+                                                    'bg-indigo-50 text-indigo-700 border border-indigo-200': ord.status === 'on_the_way',
+                                                    'bg-emerald-50 text-emerald-700 border border-emerald-200': ord.status === 'delivered',
+                                                    'bg-rose-50 text-rose-700 border border-rose-200': ord.status === 'cancelled',
+                                                }">
+                                                <span class="w-1.5 h-1.5 rounded-full"
+                                                    :class="{
+                                                        'bg-amber-500': ord.status === 'pending',
+                                                        'bg-blue-500': ord.status === 'preparing',
+                                                        'bg-indigo-500': ord.status === 'on_the_way',
+                                                        'bg-emerald-500': ord.status === 'delivered',
+                                                        'bg-rose-500': ord.status === 'cancelled',
+                                                    }"></span>
+                                                <span x-text="ord.status"></span>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ────────────────── 2. ORDERS TAB (DRIBBBLE-STYLE DATA TABLE) ────────────────── -->
+        <div x-show="currentTab === 'orders'" x-cloak class="space-y-4">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900">Orders</h2>
+                </div>
+            </div>
+
+            <!-- Dribbble Table Card Container -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <!-- Top Toolbar matching Dribbble -->
+                <div class="p-3 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white">
+                    <!-- Left Filters Strip -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <!-- Search Input with icon -->
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                            <input type="text" x-model="orderSearch" placeholder="Search orders..."
+                                class="bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-400 focus:bg-white w-56"/>
+                        </div>
+
+                        <!-- Status Filter Pill -->
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            <i data-lucide="filter" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span class="text-slate-500">Status:</span>
+                            <select x-model="orderStatusFilter" class="bg-transparent font-semibold text-slate-800 text-xs focus:outline-none cursor-pointer">
+                                <option value="">All</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="preparing">Preparing</option>
+                                <option value="on_the_way">On The Way</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                        <!-- Type Filter Pill -->
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            <i data-lucide="truck" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span class="text-slate-500">Type:</span>
+                            <select x-model="orderTypeFilter" class="bg-transparent font-semibold text-slate-800 text-xs focus:outline-none cursor-pointer">
+                                <option value="">All</option>
+                                <option value="delivery">Delivery</option>
+                                <option value="pickup">Pickup</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls: Rows & Refresh -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-500" x-text="`Total: ${filteredOrders.length}`"></span>
+                        <select x-model.number="orderPageSize" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+                            <option :value="5">5 rows</option>
+                            <option :value="10">10 rows</option>
+                            <option :value="20">20 rows</option>
+                        </select>
+                        <button @click="fetchOrders()" class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition" title="Refresh">
+                            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left dribbble-table">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4 w-10"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleOrderSort('order_number')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="hash" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Order #</span>
+                                        <span x-show="orderSortCol==='order_number'" x-text="orderSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleOrderSort('customer_name')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Customer</span>
+                                        <span x-show="orderSortCol==='customer_name'" x-text="orderSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Fulfillment</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="package" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Items</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleOrderSort('total')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="credit-card" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Total</span>
+                                        <span x-show="orderSortCol==='total'" x-text="orderSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="activity" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Status</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="ord in paginatedOrders" :key="ord.id">
+                                <tr>
+                                    <td class="py-3 px-4"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></td>
+                                    <td class="py-3 px-4 font-mono font-bold text-slate-900">
+                                        <span x-text="ord.order_number"></span>
+                                        <div class="text-[11px] text-slate-400 font-normal" x-text="ord.created_at"></div>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <div class="font-bold text-slate-900" x-text="ord.customer_name"></div>
+                                        <div class="text-slate-500 text-xs" x-text="ord.customer_phone"></div>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 capitalize" x-text="ord.delivery_type"></span>
+                                        <div class="text-slate-500 text-xs mt-0.5 max-w-xs truncate" x-text="ord.delivery_address || 'Pickup'"></div>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <div class="space-y-0.5">
+                                            <template x-for="(it, i) in ord.items" :key="i">
+                                                <div class="text-xs">
+                                                    <span class="font-semibold text-slate-900" x-text="`${it.qty}x`"></span>
+                                                    <span class="text-slate-600" x-text="it.name"></span>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 font-mono font-bold text-slate-900" x-text="`CA$${parseFloat(ord.total).toFixed(2)}`"></td>
+                                    <td class="py-3 px-4">
+                                        <select :value="ord.status" @change="updateOrderStatus(ord.id, $event.target.value)"
+                                            class="bg-white border border-slate-200 rounded-md px-2 py-1 text-xs font-semibold capitalize text-slate-700 shadow-sm focus:outline-none">
+                                            <option value="pending">Pending</option>
+                                            <option value="confirmed">Confirmed</option>
+                                            <option value="preparing">Preparing</option>
+                                            <option value="on_the_way">On The Way</option>
+                                            <option value="delivered">Delivered</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">
+                                        <button @click="deleteOrder(ord.id)" class="text-rose-600 hover:text-rose-700 text-xs font-semibold hover:underline inline-flex items-center gap-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            <span>Delete</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </template>
+                            <tr x-show="filteredOrders.length === 0">
+                                <td colspan="8" class="p-8 text-center text-slate-400">No orders match the search or filter criteria.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Dribbble Table Pagination Footer -->
+                <div class="p-3.5 border-t border-slate-200 bg-white flex items-center justify-between text-xs text-slate-500">
+                    <span x-text="`Showing page ${orderPage} of ${orderTotalPages || 1}`"></span>
+                    <div class="flex items-center gap-2">
+                        <button @click="if(orderPage>1)orderPage--" :disabled="orderPage<=1"
+                            class="px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 transition">Previous</button>
+                        <button @click="if(orderPage<orderTotalPages)orderPage++" :disabled="orderPage>=orderTotalPages"
+                            class="px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 transition">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ────────────────── REPEAT CUSTOMER & HIGH-VALUE MODEL TAB ────────────────── -->
+        <div x-show="currentTab === 'customers'" x-cloak class="space-y-5">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900">Repeat Customers &amp; High-Value Tracking</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Identify loyal and frequent customers who generate recurring revenue for Classy Pizza 786.</p>
+                </div>
+                <button @click="fetchRepeatCustomers(); refreshLucide()" class="px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold rounded-lg text-slate-700 shadow-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-500"></i>
+                    <span>Refresh Customers</span>
+                </button>
+            </div>
+
+            <!-- KPI Metric Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-bold uppercase">All Tracked Customers</span>
+                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="font-display font-black text-2xl text-slate-900 mt-2" x-text="repeatCustomerList.length"></div>
+                    <span class="text-[11px] text-slate-400">Total customer phone numbers</span>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-purple-700 font-bold uppercase">Repeat Customer Model</span>
+                        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                            <i data-lucide="repeat" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="font-display font-black text-2xl text-purple-700 mt-2" x-text="stats.repeat_customers || 0"></div>
+                    <span class="text-[11px] text-purple-600 font-semibold" x-text="`${stats.repeat_rate || 0}% overall retention rate`"></span>
+                </div>
+
+                <div class="bg-white border border-amber-200 bg-amber-50/30 rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-amber-700 font-bold uppercase">High-Value VIPs</span>
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                            <i data-lucide="crown" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="font-display font-black text-2xl text-amber-700 mt-2" x-text="stats.high_value_customers || 0"></div>
+                    <span class="text-[11px] text-amber-700 font-semibold">Ordered 3+ times with CA$100+ spend</span>
+                </div>
+            </div>
+
+            <!-- Customer Data Table Container -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                            <input type="text" x-model="customerSearch" placeholder="Search by name, phone, email..."
+                                class="bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-400 focus:bg-white w-64"/>
+                        </div>
+
+                        <!-- Tier Filter -->
+                        <div class="relative">
+                            <select x-model="customerFilter" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 font-medium focus:outline-none">
+                                <option value="all">All Customers</option>
+                                <option value="repeat">Repeat Customers Only (2+ Orders)</option>
+                                <option value="high_value">High-Value VIPs ($100+ & 3+ Orders)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-500" x-text="`${filteredCustomers.length} customer records`"></div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs dribbble-table">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4">Customer Name</th>
+                                <th class="py-3 px-4">Phone Number</th>
+                                <th class="py-3 px-4">Orders Placed</th>
+                                <th class="py-3 px-4">Total Revenue</th>
+                                <th class="py-3 px-4">Avg Order Value</th>
+                                <th class="py-3 px-4">Customer Tier</th>
+                                <th class="py-3 px-4">Last Order</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="c in filteredCustomers" :key="c.customer_phone">
+                                <tr :class="c.is_high_value ? 'bg-amber-50/40' : (c.is_repeat ? 'bg-purple-50/20' : '')">
+                                    <td class="py-3 px-4 font-bold text-slate-900">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs"
+                                                :class="c.is_high_value ? 'bg-amber-100 text-amber-800 ring-2 ring-amber-300' : (c.is_repeat ? 'bg-purple-100 text-purple-700' : 'bg-slate-100 text-slate-600')">
+                                                <span x-text="c.customer_name ? c.customer_name.charAt(0).toUpperCase() : 'C'"></span>
+                                            </div>
+                                            <div>
+                                                <div x-text="c.customer_name || 'Guest Customer'"></div>
+                                                <div class="text-[10px] text-slate-400 font-normal" x-text="c.customer_email || 'No email'"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 font-mono font-semibold text-slate-700" x-text="c.customer_phone"></td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full font-bold text-xs"
+                                            :class="c.total_orders > 1 ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-700'"
+                                            x-text="`${c.total_orders} orders`"></span>
+                                    </td>
+                                    <td class="py-3 px-4 font-mono font-black text-slate-900" x-text="`CA$${parseFloat(c.total_spent).toFixed(2)}`"></td>
+                                    <td class="py-3 px-4 font-mono text-slate-600" x-text="`CA$${parseFloat(c.avg_order_value).toFixed(2)}`"></td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold"
+                                            :class="{
+                                                'bg-amber-100 text-amber-800 border border-amber-300': c.is_high_value,
+                                                'bg-purple-100 text-purple-800 border border-purple-200': c.is_repeat && !c.is_high_value,
+                                                'bg-slate-100 text-slate-600 border border-slate-200': !c.is_repeat
+                                            }">
+                                            <i x-show="c.is_high_value" data-lucide="crown" class="w-3 h-3 text-amber-600"></i>
+                                            <span x-text="c.customer_tier"></span>
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4 text-slate-500 font-mono text-[11px]" x-text="c.last_order_date"></td>
+                                </tr>
+                            </template>
+                            <tr x-show="filteredCustomers.length === 0">
+                                <td colspan="7" class="p-8 text-center text-slate-400">No customers found matching this criteria.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ────────────────── 3. MENU ITEMS TAB (DRIBBBLE DESIGN WITH FILE UPLOAD) ────────────────── -->
+        <div x-show="currentTab === 'menu'" x-cloak class="space-y-4">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900">Menu</h2>
+                </div>
+                <button @click="openItemModal(); refreshLucide()" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-lg font-bold flex items-center gap-2 shadow-sm transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Add Menu Item</span>
+                </button>
+            </div>
+
+            <!-- Dribbble Table Container -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <!-- Top Toolbar matching Dribbble -->
+                <div class="p-3 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <!-- Search -->
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                            <input type="text" x-model="menuSearch" placeholder="Search menu..."
+                                class="bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-400 focus:bg-white w-56"/>
+                        </div>
+
+                        <!-- Category Filter Pill -->
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span class="text-slate-500">Category:</span>
+                            <select x-model="menuCategoryFilter" class="bg-transparent font-semibold text-slate-800 text-xs focus:outline-none cursor-pointer">
+                                <option value="">All Categories</option>
+                                <template x-for="cat in categories" :key="cat.id">
+                                    <option :value="cat.id" x-text="cat.name"></option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <!-- Stock Status Pill -->
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span class="text-slate-500">Stock:</span>
+                            <select x-model="menuStockFilter" class="bg-transparent font-semibold text-slate-800 text-xs focus:outline-none cursor-pointer">
+                                <option value="">All</option>
+                                <option value="1">In Stock</option>
+                                <option value="0">Out of Stock</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-500" x-text="`Total: ${filteredMenuItems.length}`"></span>
+                        <select x-model.number="menuPageSize" class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+                            <option :value="10">10 rows</option>
+                            <option :value="20">20 rows</option>
+                            <option :value="50">50 rows</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left dribbble-table">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4 w-10"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></th>
+                                <th class="py-3 px-4 w-16">Item</th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleMenuSort('name')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="utensils" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Name</span>
+                                        <span x-show="menuSortCol==='name'" x-text="menuSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleMenuSort('category_id')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="folder" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Category</span>
+                                        <span x-show="menuSortCol==='category_id'" x-text="menuSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleMenuSort('min_price')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="dollar-sign" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Base Price</span>
+                                        <span x-show="menuSortCol==='min_price'" x-text="menuSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Variants</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Status</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="item in paginatedMenuItems" :key="item.id">
+                                <tr>
+                                    <td class="py-3 px-4"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></td>
+                                    <td class="py-3 px-4">
+                                        <img :src="item.image || 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=120&q=80'"
+                                            class="w-10 h-10 object-cover rounded-lg bg-slate-100 border border-slate-200 shadow-sm"/>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <div class="font-bold text-slate-900" x-text="item.name"></div>
+                                        <div class="text-[11px] text-slate-500 line-clamp-1 max-w-xs" x-text="item.description || 'No description'"></div>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 uppercase" x-text="item.category_id"></span>
+                                    </td>
+                                    <td class="py-3 px-4 font-mono font-bold text-slate-900" x-text="`CA$${parseFloat(item.min_price).toFixed(2)}`"></td>
+                                    <td class="py-3 px-4 text-slate-500 text-xs">
+                                        <span x-text="`${item.variants ? item.variants.length : 0} sizes`"></span>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <button type="button" @click="toggleItemStock(item)"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border"
+                                            :class="item.is_available 
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 shadow-sm' 
+                                                : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100 shadow-sm'">
+                                            <span class="w-2 h-2 rounded-full" :class="item.is_available ? 'bg-emerald-500' : 'bg-rose-500'"></span>
+                                            <span x-text="item.is_available ? 'In Stock' : 'Out of Stock'"></span>
+                                        </button>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button @click="openItemModal(item); refreshLucide()" class="text-slate-600 hover:text-slate-900 text-xs font-semibold hover:underline inline-flex items-center gap-1">
+                                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                                                <span>Edit</span>
+                                            </button>
+                                            <span class="text-slate-300">|</span>
+                                            <button @click="deleteItem(item.id)" class="text-rose-600 hover:text-rose-700 text-xs font-semibold hover:underline inline-flex items-center gap-1">
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                                <span>Delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                            <tr x-show="filteredMenuItems.length === 0">
+                                <td colspan="8" class="p-8 text-center text-slate-400">No menu items match your search.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Footer -->
+                <div class="p-3.5 border-t border-slate-200 bg-white flex items-center justify-between text-xs text-slate-500">
+                    <span x-text="`Showing page ${menuPage} of ${menuTotalPages || 1}`"></span>
+                    <div class="flex items-center gap-2">
+                        <button @click="if(menuPage>1)menuPage--" :disabled="menuPage<=1"
+                            class="px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 transition">Previous</button>
+                        <button @click="if(menuPage<menuTotalPages)menuPage++" :disabled="menuPage>=menuTotalPages"
+                            class="px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 transition">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ────────────────── 4. CATEGORIES TAB (DRIBBBLE DESIGN) ────────────────── -->
+        <div x-show="currentTab === 'categories'" x-cloak class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900">Categories</h2>
+                </div>
+                <button @click="openCategoryModal()" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-lg font-bold flex items-center gap-2 shadow-sm transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Add Category</span>
+                </button>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex items-center justify-between bg-white">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                        <input type="text" x-model="categorySearch" placeholder="Search categories..."
+                            class="bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-400 focus:bg-white w-56"/>
+                    </div>
+                    <span class="text-xs text-slate-500" x-text="`Total: ${filteredCategories.length}`"></span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left dribbble-table">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4 w-10"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></th>
+                                <th class="py-3 px-4 w-14">Media</th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleCatSort('name')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Category Name</span>
+                                        <span x-show="catSortCol==='name'" x-text="catSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Display Label</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="link" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Slug / ID</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="cat in filteredCategories" :key="cat.id">
+                                <tr>
+                                    <td class="py-3 px-4"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></td>
+                                    <td class="py-3 px-4">
+                                        <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center">
+                                            <img x-show="cat.image" :src="cat.image" class="w-full h-full object-cover">
+                                            <span x-show="!cat.image" class="text-xs font-bold text-slate-500" x-text="cat.name.substring(0, 2).toUpperCase()"></span>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-4 font-bold text-slate-900" x-text="cat.name"></td>
+                                    <td class="py-3 px-4 text-slate-600 font-medium" x-text="cat.label"></td>
+                                    <td class="py-3 px-4 font-mono text-slate-400 text-xs" x-text="cat.id"></td>
+                                    <td class="py-3 px-4 text-right">
+                                        <button x-show="cat.id !== 'all'" @click="deleteCategory(cat.id)" class="text-rose-600 hover:text-rose-700 text-xs font-semibold hover:underline inline-flex items-center gap-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            <span>Delete</span>
+                                        </button>
+                                        <span x-show="cat.id === 'all'" class="text-slate-400 text-xs italic">System Default</span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ────────────────── 5. OFFERS TAB (DRIBBBLE DESIGN) ────────────────── -->
+        <div x-show="currentTab === 'offers'" x-cloak class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900">Offers & Specials</h2>
+                </div>
+                <button @click="openOfferModal()" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-lg font-bold flex items-center gap-2 shadow-sm transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Create Offer</span>
+                </button>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
+                    <div class="flex items-center gap-2">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                            <input type="text" x-model="offerSearch" placeholder="Search offers..."
+                                class="bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-400 focus:bg-white w-56"/>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            <i data-lucide="filter" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <select x-model="offerStatusFilter" class="bg-transparent font-semibold text-slate-800 text-xs focus:outline-none cursor-pointer">
+                                <option value="">All Statuses</option>
+                                <option value="1">Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-500" x-text="`Total: ${filteredOffers.length}`"></span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left dribbble-table">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4 w-10"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></th>
+                                <th class="py-3 px-4">Badge</th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleOfferSort('title')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Promotion Details</span>
+                                        <span x-show="offerSortCol==='title'" x-text="offerSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="ticket" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Coupon Code</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="percent" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Discount</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="activity" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Status</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="off in filteredOffers" :key="off.id">
+                                <tr>
+                                    <td class="py-3 px-4"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-100 text-amber-800" x-text="off.badge_text || 'OFFER'"></span>
+                                    </td>
+                                    <td class="py-3 px-4">
+                                        <div class="font-bold text-slate-900" x-text="off.title"></div>
+                                        <div class="text-xs text-primary-600" x-text="off.subtitle"></div>
+                                    </td>
+                                    <td class="py-3 px-4 font-mono font-bold text-slate-900" x-text="off.coupon_code || '—'"></td>
+                                    <td class="py-3 px-4 font-bold text-emerald-600" x-text="off.discount_percent ? `${off.discount_percent}% OFF` : '—'"></td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                                            :class="off.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'">
+                                            <span class="w-1.5 h-1.5 rounded-full" :class="off.is_active ? 'bg-emerald-500' : 'bg-slate-400'"></span>
+                                            <span x-text="off.is_active ? 'Active' : 'Inactive'"></span>
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">
+                                        <button @click="deleteOffer(off.id)" class="text-rose-600 hover:text-rose-700 text-xs font-semibold hover:underline inline-flex items-center gap-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            <span>Delete</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ────────────────── 6. COUPONS TAB (DRIBBBLE DESIGN) ────────────────── -->
+        <div x-show="currentTab === 'coupons'" x-cloak class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900">Coupons</h2>
+                </div>
+                <button @click="openCouponModal()" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-xs rounded-lg font-bold flex items-center gap-2 shadow-sm transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Create Coupon</span>
+                </button>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+                <div class="p-3 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
+                    <div class="flex items-center gap-2">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                            <input type="text" x-model="couponSearch" placeholder="Search coupon code..."
+                                class="bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-slate-400 focus:bg-white w-56"/>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs">
+                            <i data-lucide="filter" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <select x-model="couponStatusFilter" class="bg-transparent font-semibold text-slate-800 text-xs focus:outline-none cursor-pointer">
+                                <option value="">All Statuses</option>
+                                <option value="1">Active</option>
+                                <option value="0">Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-500" x-text="`Total: ${filteredCoupons.length}`"></span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left dribbble-table">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4 w-10"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleCouponSort('code')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="ticket" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Coupon Code</span>
+                                        <span x-show="couponSortCol==='code'" x-text="couponSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 cursor-pointer hover:text-slate-900" @click="toggleCouponSort('discount_value')">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="percent" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Discount</span>
+                                        <span x-show="couponSortCol==='discount_value'" x-text="couponSortAsc ? '▲':'▼'"></span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="dollar-sign" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Min Order</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="repeat" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Usage (Used / Max)</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <span>Status</span>
+                                    </div>
+                                </th>
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="cp in filteredCoupons" :key="cp.id">
+                                <tr>
+                                    <td class="py-3 px-4"><input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500"></td>
+                                    <td class="py-3 px-4 font-mono font-bold text-slate-900 text-sm" x-text="cp.code"></td>
+                                    <td class="py-3 px-4 font-bold text-emerald-600" x-text="cp.discount_type === 'percent' ? `${cp.discount_value}% OFF` : `CA$${cp.discount_value} OFF`"></td>
+                                    <td class="py-3 px-4 text-slate-600 font-mono" x-text="`CA$${parseFloat(cp.min_order).toFixed(2)}`"></td>
+                                    <td class="py-3 px-4 text-slate-600" x-text="`${cp.used_count} / ${cp.max_uses}`"></td>
+                                    <td class="py-3 px-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                                            :class="cp.is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'">
+                                            <span class="w-1.5 h-1.5 rounded-full" :class="cp.is_active ? 'bg-emerald-500' : 'bg-slate-400'"></span>
+                                            <span x-text="cp.is_active ? 'Active' : 'Disabled'"></span>
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">
+                                        <button @click="deleteCoupon(cp.id)" class="text-rose-600 hover:text-rose-700 text-xs font-semibold hover:underline inline-flex items-center gap-1">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            <span>Delete</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ────────────────── 7. SETTINGS TAB (LIGHT THEME) ────────────────── -->
+        <div x-show="currentTab === 'settings'" x-cloak class="space-y-6 max-w-4xl">
+            <div>
+                <h2 class="font-display font-black text-2xl text-slate-900">Store & Socials</h2>
+            </div>
+
+            <form @submit.prevent="saveSettings()" class="space-y-6">
+                <!-- Store Info -->
+                <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+                    <h3 class="font-bold text-sm text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+                        <i data-lucide="store" class="w-4 h-4 text-slate-400"></i>
+                        <span>Store Identity</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Store Name</label>
+                            <input type="text" x-model="settings.store_name" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-400"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tagline</label>
+                            <input type="text" x-model="settings.store_tagline" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-400"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact & Phones -->
+                <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+                    <h3 class="font-bold text-sm text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i>
+                        <span>Phone Numbers & Calgary Location</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Primary Phone</label>
+                            <input type="text" x-model="settings.phone_primary" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Secondary Phone</label>
+                            <input type="text" x-model="settings.phone_secondary" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+                            <input type="text" x-model="settings.email" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Store Address</label>
+                            <input type="text" x-model="settings.store_address" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">City & Postal</label>
+                            <input type="text" x-model="settings.store_city" placeholder="Calgary, AB" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Opening Hours</label>
+                            <input type="text" x-model="settings.opening_hours" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Socials -->
+                <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+                    <h3 class="font-bold text-sm text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+                        <i data-lucide="share-2" class="w-4 h-4 text-slate-400"></i>
+                        <span>Social Media Pages</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Facebook URL</label>
+                            <input type="text" x-model="settings.facebook_url" placeholder="https://facebook.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Instagram URL</label>
+                            <input type="text" x-model="settings.instagram_url" placeholder="https://instagram.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">TikTok URL</label>
+                            <input type="text" x-model="settings.tiktok_url" placeholder="https://tiktok.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Announcement -->
+                <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+                    <h3 class="font-bold text-sm text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+                        <i data-lucide="megaphone" class="w-4 h-4 text-slate-400"></i>
+                        <span>Website Announcement Bar</span>
+                    </h3>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Header Bar Text</label>
+                        <input type="text" x-model="settings.announcement" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900"/>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="px-7 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-lg shadow-sm transition">
+                        Save Settings
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ────────────────── 8. ADMIN PROFILE & CHANGE PASSWORD TAB ────────────────── -->
+        <div x-show="currentTab === 'profile'" x-cloak class="space-y-6 max-w-4xl">
+            <div>
+                <h1 class="font-display font-black text-2xl text-slate-900 tracking-tight">Admin Profile &amp; Security</h1>
+                <p class="text-xs text-slate-500 mt-0.5">Manage administrator credentials, contact details, and password.</p>
+            </div>
+
+            <!-- Profile Info Form -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900">Personal Information</h3>
+                        <p class="text-[11px] text-slate-500">Update admin name, email, and contact phone</p>
+                    </div>
+                </div>
+
+                <div x-show="profileMessage" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold" x-text="profileMessage"></div>
+                <div x-show="profileError" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold" x-text="profileError"></div>
+
+                <form @submit.prevent="saveAdminProfile()" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Full Name *</label>
+                            <input type="text" x-model="profileForm.name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Address *</label>
+                            <input type="email" x-model="profileForm.email" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Contact Phone</label>
+                            <input type="text" x-model="profileForm.phone" placeholder="(587) 601-5186" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">System Role</label>
+                            <input type="text" :value="profileForm.role || 'Super Administrator'" disabled class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-500 cursor-not-allowed"/>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" :disabled="isSavingProfile" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl text-xs shadow-sm transition disabled:opacity-50">
+                            <span x-show="!isSavingProfile">Update Profile</span>
+                            <span x-show="isSavingProfile">Saving...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Change Password Form -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900">Change Password</h3>
+                        <p class="text-[11px] text-slate-500">Ensure your account is using a strong password</p>
+                    </div>
+                </div>
+
+                <div x-show="passwordMessage" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold" x-text="passwordMessage"></div>
+                <div x-show="passwordError" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold" x-text="passwordError"></div>
+
+                <form @submit.prevent="changeAdminPassword()" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Current Password *</label>
+                        <input type="password" x-model="passwordForm.current_password" required placeholder="Enter your current password"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">New Password *</label>
+                            <input type="password" x-model="passwordForm.new_password" required minlength="6" placeholder="At least 6 characters"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Confirm New Password *</label>
+                            <input type="password" x-model="passwordForm.confirm_password" required minlength="6" placeholder="Repeat new password"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" :disabled="isChangingPassword" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs shadow-sm transition disabled:opacity-50">
+                            <span x-show="!isChangingPassword">Change Password</span>
+                            <span x-show="isChangingPassword">Updating...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ═══════════════════════════ MODAL: ITEM EDIT/CREATE WITH FILE UPLOAD (CONSISTENT LG MODEL) ═══════════════════════════ -->
+<div x-show="itemModalOpen" x-cloak class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div @click.away="itemModalOpen=false" class="bg-white border border-slate-200 rounded-3xl max-w-3xl w-full p-6 sm:p-8 space-y-5 shadow-2xl transition-all my-8 max-h-[90vh] overflow-y-auto">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
+                    <i :data-lucide="currentItem.id ? 'edit-3' : 'plus-circle'" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-xl text-slate-900" x-text="currentItem.id ? 'Edit Menu Item' : 'Add New Menu Item'"></h3>
+                    <p class="text-xs text-slate-500">Configure item details, category, pricing, local image file, and variants.</p>
+                </div>
+            </div>
+            <button @click="itemModalOpen=false" class="text-slate-400 hover:text-slate-600 p-2 rounded-xl hover:bg-slate-50 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Item Name *</label>
+                    <input type="text" x-model="currentItem.name" required placeholder="e.g. Loaded Specialty Pizza"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"/>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Category *</label>
+                    <select x-model="currentItem.category_id" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <template x-for="cat in categories" :key="cat.id">
+                            <option :value="cat.id" x-text="cat.name"></option>
+                        </template>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Base Price (CA$) *</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-2.5 text-xs text-slate-400 font-bold">$</span>
+                        <input type="number" step="0.01" min="0" x-model="currentItem.min_price" required placeholder="14.99"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition font-mono"/>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Promotional Badge</label>
+                    <select x-model="currentItem.badge" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <option value="">None</option>
+                        <option value="CUSTOMIZE">CUSTOMIZE</option>
+                        <option value="CHEF PICK">CHEF PICK</option>
+                        <option value="POPULAR">POPULAR</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Inventory Status</label>
+                    <select x-model="currentItem.is_available" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <option :value="1">In Stock</option>
+                        <option :value="0">Out of Stock</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Description</label>
+                <textarea rows="3" x-model="currentItem.description" placeholder="Describe the ingredients, crust, or toppings..."
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition"></textarea>
+            </div>
+
+            <!-- CHOOSE A FILE IMAGE UPLOAD OPTION (LG MODEL LAYOUT) -->
+            <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold text-slate-800">Item Picture (Choose File from Computer)</label>
+                    <span class="text-[11px] text-slate-500">JPG, PNG, WEBP supported</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                    <div class="sm:col-span-8 space-y-2">
+                        <input type="file" accept="image/*" @change="uploadImageFile($event)"
+                            class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-primary-600 file:text-white hover:file:bg-primary-700 cursor-pointer bg-white border border-slate-200 rounded-xl p-1.5"/>
+                        <div class="flex items-center gap-2">
+                            <input type="text" x-model="currentItem.image" placeholder="Uploaded path or image URL"
+                                class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-600 font-mono focus:outline-none"/>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview Box -->
+                    <div class="sm:col-span-4 flex items-center justify-center">
+                        <div class="w-full h-24 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shadow-sm relative group">
+                            <template x-if="currentItem.image">
+                                <img :src="currentItem.image" class="w-full h-full object-cover">
+                            </template>
+                            <template x-if="!currentItem.image">
+                                <div class="text-center text-slate-400 p-2">
+                                    <i data-lucide="image" class="w-6 h-6 mx-auto mb-1 opacity-50"></i>
+                                    <span class="text-[10px]">No image selected</span>
+                                </div>
+                            </template>
+                            <div x-show="isUploadingImage" class="absolute inset-0 bg-white/90 backdrop-blur-sm flex items-center justify-center gap-1.5 text-primary-600 text-xs font-bold">
+                                <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                                Uploading...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+            <button @click="itemModalOpen=false" class="px-5 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-700 transition">
+                Cancel
+            </button>
+            <button @click="saveItem()" class="px-7 py-2.5 bg-primary-600 hover:bg-primary-700 rounded-xl text-xs font-bold text-white shadow-sm shadow-primary-600/30 transition flex items-center gap-2">
+                <i :data-lucide="currentItem.id ? 'check' : 'plus'" class="w-4 h-4"></i>
+                <span x-text="currentItem.id ? 'Save Changes' : 'Create Item'"></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ MODAL: CATEGORY CREATE ═══════════════════════════ -->
+<div x-show="categoryModalOpen" x-cloak class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div @click.away="categoryModalOpen=false" class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+        <h3 class="font-display font-bold text-lg text-slate-900">Add New Category</h3>
+        <div class="space-y-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Category Name</label>
+                <input type="text" x-model="currentCategory.name" placeholder="e.g. Desserts" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Display Label</label>
+                <input type="text" x-model="currentCategory.label" placeholder="e.g. Sweet Delights" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Sort Order</label>
+                <input type="number" x-model.number="currentCategory.sort_order" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Image URL / File</label>
+                <input type="text" x-model="currentCategory.image" placeholder="Image URL" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+            </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button @click="categoryModalOpen=false" class="px-4 py-2 border border-slate-200 hover:bg-slate-50 rounded-lg text-xs font-bold text-slate-700">Cancel</button>
+            <button @click="saveCategory()" class="px-5 py-2 bg-primary-600 hover:bg-primary-700 rounded-lg text-xs font-bold text-white shadow-sm">Create</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ MODAL: COUPON CREATE ═══════════════════════════ -->
+<div x-show="couponModalOpen" x-cloak class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div @click.away="couponModalOpen=false" class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+        <h3 class="font-display font-bold text-lg text-slate-900">Create New Coupon</h3>
+        <div class="space-y-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Coupon Code</label>
+                <input type="text" x-model="currentCoupon.code" placeholder="e.g. SAVE15" class="w-full uppercase font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Discount Type</label>
+                    <select x-model="currentCoupon.discount_type" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900">
+                        <option value="percent">Percentage (%)</option>
+                        <option value="fixed">Fixed Dollar ($)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Discount Value</label>
+                    <input type="number" step="0.5" x-model="currentCoupon.discount_value" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Min Order ($)</label>
+                    <input type="number" step="1" x-model="currentCoupon.min_order" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Max Uses</label>
+                    <input type="number" x-model="currentCoupon.max_uses" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button @click="couponModalOpen=false" class="px-4 py-2 border border-slate-200 hover:bg-slate-50 rounded-lg text-xs font-bold text-slate-700">Cancel</button>
+            <button @click="saveCoupon()" class="px-5 py-2 bg-primary-600 hover:bg-primary-700 rounded-lg text-xs font-bold text-white shadow-sm">Create</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ MODAL: OFFER CREATE ═══════════════════════════ -->
+<div x-show="offerModalOpen" x-cloak class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div @click.away="offerModalOpen=false" class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+        <h3 class="font-display font-bold text-lg text-slate-900">Create New Offer</h3>
+        <div class="space-y-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Title</label>
+                <input type="text" x-model="currentOffer.title" placeholder="e.g. Get 25% OFF" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Subtitle</label>
+                <input type="text" x-model="currentOffer.subtitle" placeholder="e.g. On All Donairs" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Coupon Code</label>
+                    <input type="text" x-model="currentOffer.coupon_code" placeholder="PIZZA20" class="w-full font-mono bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Badge Text</label>
+                    <input type="text" x-model="currentOffer.badge_text" placeholder="LIMITED TIME" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"/>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+                <textarea rows="2" x-model="currentOffer.description" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900"></textarea>
+            </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button @click="offerModalOpen=false" class="px-4 py-2 border border-slate-200 hover:bg-slate-50 rounded-lg text-xs font-bold text-slate-700">Cancel</button>
+            <button @click="saveOffer()" class="px-5 py-2 bg-primary-600 hover:bg-primary-700 rounded-lg text-xs font-bold text-white shadow-sm">Create Offer</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ SCRIPT ═══════════════════════════ -->
+<script>
+function adminApp() {
+    return {
+        currentTab: 'dashboard',
+        dashboardRange: 'all',
+        dbType: 'mysql',
+        stats: {},
+        orders: [],
+        menuItems: [],
+        categories: [],
+        offers: [],
+        coupons: [],
+        settings: {},
+
+        // Order filters & table state
+        orderSearch: '',
+        orderStatusFilter: '',
+        orderTypeFilter: '',
+        orderSortCol: 'id',
+        orderSortAsc: false,
+        orderPage: 1,
+        orderPageSize: 10,
+
+        // Menu filters & table state
+        menuSearch: '',
+        menuCategoryFilter: '',
+        menuStockFilter: '',
+        menuSortCol: 'name',
+        menuSortAsc: true,
+        menuPage: 1,
+        menuPageSize: 10,
+
+        // Categories filters & table state
+        categorySearch: '',
+        catSortCol: 'sort_order',
+        catSortAsc: true,
+
+        // Offers filters & table state
+        offerSearch: '',
+        offerStatusFilter: '',
+        offerSortCol: 'id',
+        offerSortAsc: false,
+
+        // Coupons filters & table state
+        couponSearch: '',
+        couponStatusFilter: '',
+        couponSortCol: 'id',
+        couponSortAsc: false,
+
+        // Repeat Customers Model state
+        repeatCustomerList: [],
+        customerSearch: '',
+        customerFilter: 'all', // 'all', 'repeat', 'high_value'
+
+        // Upload state
+        isUploadingImage: false,
+
+        // Modals
+        itemModalOpen: false,
+        currentItem: {},
+        categoryModalOpen: false,
+        currentCategory: {},
+        couponModalOpen: false,
+        currentCoupon: {},
+        offerModalOpen: false,
+        currentOffer: {},
+
+        // Admin Auth State
+        isAuthenticated: false,
+        isLoggingIn: false,
+        loginError: '',
+        showLoginPassword: false,
+        loginForm: {
+            email: 'admin@classypizza786.com',
+            password: ''
+        },
+        currentAdmin: {},
+
+        // Admin Profile State
+        profileForm: {
+            name: '',
+            email: '',
+            phone: '',
+            role: ''
+        },
+        isSavingProfile: false,
+        profileMessage: '',
+        profileError: '',
+
+        // Password State
+        passwordForm: {
+            current_password: '',
+            new_password: '',
+            confirm_password: ''
+        },
+        isChangingPassword: false,
+        passwordMessage: '',
+        passwordError: '',
+
+        async init() {
+            // Check session
+            const saved = localStorage.getItem('classypizza_admin_auth');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.token) {
+                        this.isAuthenticated = true;
+                        this.currentAdmin = parsed.admin || {};
+                    }
+                } catch(e) {}
+            }
+
+            if (this.isAuthenticated) {
+                await this.refreshAll();
+            } else {
+                this.fetchStats();
+            }
+            this.refreshLucide();
+        },
+
+        refreshLucide() {
+            this.$nextTick(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            });
+        },
+
+        async refreshAll() {
+            await Promise.all([
+                this.fetchStats(),
+                this.fetchOrders(),
+                this.fetchRepeatCustomers(),
+                this.fetchMenu(),
+                this.fetchCategories(),
+                this.fetchOffers(),
+                this.fetchCoupons(),
+                this.fetchSettings(),
+            ]);
+            this.refreshLucide();
+        },
+
+        async fetchStats() {
+            try {
+                const res = await fetch('/api/index.php?action=stats');
+                const data = await res.json();
+                this.stats = data.stats || {};
+                this.dbType = data.db_type || 'mysql';
+            } catch(e) { console.error(e); }
+        },
+
+        // --- MEANINGFUL DASHBOARD METRICS WITH FILTERING ---
+        get dashboardMetrics() {
+            let list = this.orders.slice();
+            const now = new Date();
+
+            if (this.dashboardRange === 'today') {
+                const todayStr = now.toISOString().slice(0, 10);
+                list = list.filter(o => o.created_at && o.created_at.startsWith(todayStr));
+            } else if (this.dashboardRange === 'week') {
+                const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                list = list.filter(o => new Date(o.created_at) >= oneWeekAgo);
+            } else if (this.dashboardRange === 'month') {
+                const oneMonthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                list = list.filter(o => new Date(o.created_at) >= oneMonthAgo);
+            }
+
+            const revenue = list
+                .filter(o => o.status !== 'cancelled')
+                .reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
+
+            const orderCount = list.length;
+            const completedCount = list.filter(o => o.status === 'delivered' || o.status === 'confirmed').length;
+            const pendingCount = list.filter(o => o.status === 'pending').length;
+            const aov = orderCount > 0 ? (revenue / orderCount) : 0;
+
+            const deliveryCount = list.filter(o => o.delivery_type === 'delivery').length;
+            const pickupCount = list.filter(o => o.delivery_type === 'pickup').length;
+            const deliveryPct = orderCount > 0 ? Math.round((deliveryCount / orderCount) * 100) : 50;
+            const pickupPct = orderCount > 0 ? Math.round((pickupCount / orderCount) * 100) : 50;
+
+            return {
+                revenue,
+                orderCount,
+                completedCount,
+                pendingCount,
+                aov,
+                deliveryCount,
+                pickupCount,
+                deliveryPct,
+                pickupPct
+            };
+        },
+
+        // --- IMAGE FILE UPLOAD FUNCTION ---
+        async uploadImageFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('image', file);
+            this.isUploadingImage = true;
+
+            try {
+                const res = await fetch('/api/index.php?action=upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success && data.url) {
+                    this.currentItem.image = data.url;
+                } else {
+                    alert('Upload failed: ' + (data.error || 'Unknown error'));
+                }
+            } catch(e) {
+                alert('File upload failed: ' + e.message);
+            } finally {
+                this.isUploadingImage = false;
+            }
+        },
+
+        // --- ORDERS DATA TABLE ---
+        async fetchOrders() {
+            try {
+                const res = await fetch('/api/index.php?action=orders');
+                const data = await res.json();
+                this.orders = data.orders || [];
+                this.refreshLucide();
+            } catch(e) { console.error(e); }
+        },
+
+        toggleOrderSort(col) {
+            if (this.orderSortCol === col) this.orderSortAsc = !this.orderSortAsc;
+            else { this.orderSortCol = col; this.orderSortAsc = true; }
+        },
+
+        get filteredOrders() {
+            let list = this.orders.slice();
+            const q = this.orderSearch.toLowerCase().trim();
+            if (q) {
+                list = list.filter(o =>
+                    (o.order_number && o.order_number.toLowerCase().includes(q)) ||
+                    (o.customer_name && o.customer_name.toLowerCase().includes(q)) ||
+                    (o.customer_phone && o.customer_phone.toLowerCase().includes(q))
+                );
+            }
+            if (this.orderStatusFilter) {
+                list = list.filter(o => o.status === this.orderStatusFilter);
+            }
+            if (this.orderTypeFilter) {
+                list = list.filter(o => o.delivery_type === this.orderTypeFilter);
+            }
+
+            list.sort((a, b) => {
+                let vA = a[this.orderSortCol];
+                let vB = b[this.orderSortCol];
+                if (this.orderSortCol === 'total') {
+                    vA = parseFloat(vA) || 0;
+                    vB = parseFloat(vB) || 0;
+                }
+                if (vA < vB) return this.orderSortAsc ? -1 : 1;
+                if (vA > vB) return this.orderSortAsc ? 1 : -1;
+                return 0;
+            });
+            return list;
+        },
+
+        get orderTotalPages() {
+            return Math.ceil(this.filteredOrders.length / this.orderPageSize);
+        },
+
+        get paginatedOrders() {
+            const start = (this.orderPage - 1) * this.orderPageSize;
+            this.refreshLucide();
+            return this.filteredOrders.slice(start, start + this.orderPageSize);
+        },
+
+        async updateOrderStatus(id, status) {
+            await fetch('/api/index.php?action=orders', {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ id, status })
+            });
+            await this.fetchOrders();
+            await this.fetchStats();
+        },
+
+        async deleteOrder(id) {
+            if (!confirm('Are you sure you want to delete this order?')) return;
+            await fetch(`/api/index.php?action=orders&id=${id}`, { method: 'DELETE' });
+            await this.fetchOrders();
+            await this.fetchStats();
+        },
+
+        // --- MENU ITEMS DATA TABLE ---
+        async fetchMenu() {
+            try {
+                const res = await fetch('/api/index.php?action=menu');
+                const data = await res.json();
+                this.menuItems = data.items || [];
+                this.refreshLucide();
+            } catch(e) { console.error(e); }
+        },
+
+        toggleMenuSort(col) {
+            if (this.menuSortCol === col) this.menuSortAsc = !this.menuSortAsc;
+            else { this.menuSortCol = col; this.menuSortAsc = true; }
+        },
+
+        get filteredMenuItems() {
+            let list = this.menuItems.slice();
+            const q = this.menuSearch.toLowerCase().trim();
+            if (q) {
+                list = list.filter(i =>
+                    (i.name && i.name.toLowerCase().includes(q)) ||
+                    (i.description && i.description.toLowerCase().includes(q))
+                );
+            }
+            if (this.menuCategoryFilter) {
+                list = list.filter(i => i.category_id === this.menuCategoryFilter);
+            }
+            if (this.menuStockFilter !== '') {
+                const val = this.menuStockFilter === '1';
+                list = list.filter(i => !!i.is_available === val);
+            }
+
+            list.sort((a, b) => {
+                let vA = a[this.menuSortCol];
+                let vB = b[this.menuSortCol];
+                if (this.menuSortCol === 'min_price') {
+                    vA = parseFloat(vA) || 0;
+                    vB = parseFloat(vB) || 0;
+                } else {
+                    vA = (vA || '').toString().toLowerCase();
+                    vB = (vB || '').toString().toLowerCase();
+                }
+                if (vA < vB) return this.menuSortAsc ? -1 : 1;
+                if (vA > vB) return this.menuSortAsc ? 1 : -1;
+                return 0;
+            });
+            return list;
+        },
+
+        get menuTotalPages() {
+            return Math.ceil(this.filteredMenuItems.length / this.menuPageSize);
+        },
+
+        get paginatedMenuItems() {
+            const start = (this.menuPage - 1) * this.menuPageSize;
+            this.refreshLucide();
+            return this.filteredMenuItems.slice(start, start + this.menuPageSize);
+        },
+
+        async toggleItemStock(item) {
+            item.is_available = !item.is_available;
+            await fetch('/api/index.php?action=menu', {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(item)
+            });
+            await this.fetchMenu();
+            await this.fetchStats();
+        },
+
+        openItemModal(item = null) {
+            this.currentItem = item ? JSON.parse(JSON.stringify(item)) : {
+                id: '',
+                name: '',
+                category_id: 'pizza',
+                min_price: 12.99,
+                description: '',
+                image: '',
+                badge: '',
+                is_available: 1,
+                variants: [
+                    { VariantName: 'Small', Price: 13.99 },
+                    { VariantName: 'Medium', Price: 17.99 },
+                    { VariantName: 'Large', Price: 20.99 },
+                    { VariantName: 'X-Large', Price: 22.99 }
+                ]
+            };
+            this.itemModalOpen = true;
+        },
+
+        async saveItem() {
+            const isEdit = !!this.currentItem.id;
+            await fetch('/api/index.php?action=menu', {
+                method: isEdit ? 'PUT' : 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(this.currentItem)
+            });
+            this.itemModalOpen = false;
+            await this.fetchMenu();
+            await this.fetchStats();
+        },
+
+        async deleteItem(id) {
+            if (!confirm('Delete this menu item?')) return;
+            await fetch(`/api/index.php?action=menu&id=${id}`, { method: 'DELETE' });
+            await this.fetchMenu();
+            await this.fetchStats();
+        },
+
+        // --- CATEGORIES DATA TABLE ---
+        async fetchCategories() {
+            try {
+                const res = await fetch('/api/index.php?action=categories');
+                const data = await res.json();
+                this.categories = data.categories || [];
+                this.refreshLucide();
+            } catch(e) { console.error(e); }
+        },
+
+        toggleCatSort(col) {
+            if (this.catSortCol === col) this.catSortAsc = !this.catSortAsc;
+            else { this.catSortCol = col; this.catSortAsc = true; }
+        },
+
+        get filteredCategories() {
+            let list = this.categories.slice();
+            const q = this.categorySearch.toLowerCase().trim();
+            if (q) {
+                list = list.filter(c =>
+                    (c.name && c.name.toLowerCase().includes(q)) ||
+                    (c.label && c.label.toLowerCase().includes(q)) ||
+                    (c.id && c.id.toLowerCase().includes(q))
+                );
+            }
+            list.sort((a, b) => {
+                let vA = (a[this.catSortCol] || '').toString().toLowerCase();
+                let vB = (b[this.catSortCol] || '').toString().toLowerCase();
+                if (vA < vB) return this.catSortAsc ? -1 : 1;
+                if (vA > vB) return this.catSortAsc ? 1 : -1;
+                return 0;
+            });
+            this.refreshLucide();
+            return list;
+        },
+
+        openCategoryModal() {
+            this.currentCategory = { id: '', name: '', label: '', icon: '', image: '', sort_order: this.categories.length + 1 };
+            this.categoryModalOpen = true;
+        },
+
+        async saveCategory() {
+            if (!this.currentCategory.name) {
+                alert('Please enter a category name');
+                return;
+            }
+            await fetch('/api/index.php?action=categories', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(this.currentCategory)
+            });
+            this.categoryModalOpen = false;
+            await this.fetchCategories();
+        },
+
+        async deleteCategory(id) {
+            if (!confirm('Delete this category?')) return;
+            await fetch(`/api/index.php?action=categories&id=${id}`, { method: 'DELETE' });
+            await this.fetchCategories();
+        },
+
+        // --- OFFERS DATA TABLE ---
+        async fetchOffers() {
+            try {
+                const res = await fetch('/api/index.php?action=offers');
+                const data = await res.json();
+                this.offers = data.offers || [];
+                this.refreshLucide();
+            } catch(e) { console.error(e); }
+        },
+
+        toggleOfferSort(col) {
+            if (this.offerSortCol === col) this.offerSortAsc = !this.offerSortAsc;
+            else { this.offerSortCol = col; this.offerSortAsc = true; }
+        },
+
+        get filteredOffers() {
+            let list = this.offers.slice();
+            const q = this.offerSearch.toLowerCase().trim();
+            if (q) {
+                list = list.filter(o =>
+                    (o.title && o.title.toLowerCase().includes(q)) ||
+                    (o.subtitle && o.subtitle.toLowerCase().includes(q)) ||
+                    (o.coupon_code && o.coupon_code.toLowerCase().includes(q))
+                );
+            }
+            if (this.offerStatusFilter !== '') {
+                const val = this.offerStatusFilter === '1';
+                list = list.filter(o => !!o.is_active === val);
+            }
+            list.sort((a, b) => {
+                let vA = (a[this.offerSortCol] || '').toString().toLowerCase();
+                let vB = (b[this.offerSortCol] || '').toString().toLowerCase();
+                if (vA < vB) return this.offerSortAsc ? -1 : 1;
+                if (vA > vB) return this.offerSortAsc ? 1 : -1;
+                return 0;
+            });
+            this.refreshLucide();
+            return list;
+        },
+
+        openOfferModal() {
+            this.currentOffer = { title: '', subtitle: '', coupon_code: '', badge_text: 'SPECIAL', description: '', is_active: 1 };
+            this.offerModalOpen = true;
+        },
+
+        async saveOffer() {
+            await fetch('/api/index.php?action=offers', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(this.currentOffer)
+            });
+            this.offerModalOpen = false;
+            await this.fetchOffers();
+            await this.fetchStats();
+        },
+
+        async deleteOffer(id) {
+            if (!confirm('Delete this offer?')) return;
+            await fetch(`/api/index.php?action=offers&id=${id}`, { method: 'DELETE' });
+            await this.fetchOffers();
+            await this.fetchStats();
+        },
+
+        // --- COUPONS DATA TABLE ---
+        async fetchCoupons() {
+            try {
+                const res = await fetch('/api/index.php?action=coupons');
+                const data = await res.json();
+                this.coupons = data.coupons || [];
+                this.refreshLucide();
+            } catch(e) { console.error(e); }
+        },
+
+        toggleCouponSort(col) {
+            if (this.couponSortCol === col) this.couponSortAsc = !this.couponSortAsc;
+            else { this.couponSortCol = col; this.couponSortAsc = true; }
+        },
+
+        get filteredCoupons() {
+            let list = this.coupons.slice();
+            const q = this.couponSearch.toLowerCase().trim();
+            if (q) {
+                list = list.filter(c => c.code && c.code.toLowerCase().includes(q));
+            }
+            if (this.couponStatusFilter !== '') {
+                const val = this.couponStatusFilter === '1';
+                list = list.filter(c => !!c.is_active === val);
+            }
+            list.sort((a, b) => {
+                let vA = a[this.couponSortCol];
+                let vB = b[this.couponSortCol];
+                if (this.couponSortCol === 'discount_value') {
+                    vA = parseFloat(vA) || 0;
+                    vB = parseFloat(vB) || 0;
+                } else {
+                    vA = (vA || '').toString().toLowerCase();
+                    vB = (vB || '').toString().toLowerCase();
+                }
+                if (vA < vB) return this.couponSortAsc ? -1 : 1;
+                if (vA > vB) return this.couponSortAsc ? 1 : -1;
+                return 0;
+            });
+            this.refreshLucide();
+            return list;
+        },
+
+        openCouponModal() {
+            this.currentCoupon = { code: '', discount_type: 'percent', discount_value: 15, min_order: 20, max_uses: 500, is_active: 1 };
+            this.couponModalOpen = true;
+        },
+
+        async saveCoupon() {
+            await fetch('/api/index.php?action=coupons', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(this.currentCoupon)
+            });
+            this.couponModalOpen = false;
+            await this.fetchCoupons();
+            await this.fetchStats();
+        },
+
+        async deleteCoupon(id) {
+            if (!confirm('Delete this coupon?')) return;
+            await fetch(`/api/index.php?action=coupons&id=${id}`, { method: 'DELETE' });
+            await this.fetchCoupons();
+            await this.fetchStats();
+        },
+
+        // --- REPEAT CUSTOMERS TRACKING ---
+        async fetchRepeatCustomers() {
+            try {
+                const res = await fetch('/api/index.php?action=repeat_customers');
+                const data = await res.json();
+                this.repeatCustomerList = data.customers || [];
+                this.refreshLucide();
+            } catch(e) { console.error(e); }
+        },
+
+        get filteredCustomers() {
+            let list = this.repeatCustomerList.slice();
+            const q = this.customerSearch.toLowerCase().trim();
+            if (q) {
+                list = list.filter(c =>
+                    (c.customer_name && c.customer_name.toLowerCase().includes(q)) ||
+                    (c.customer_phone && c.customer_phone.toLowerCase().includes(q)) ||
+                    (c.customer_email && c.customer_email.toLowerCase().includes(q))
+                );
+            }
+            if (this.customerFilter === 'repeat') {
+                list = list.filter(c => c.is_repeat);
+            } else if (this.customerFilter === 'high_value') {
+                list = list.filter(c => c.is_high_value);
+            }
+            return list;
+        },
+
+        // --- SETTINGS ---
+        async fetchSettings() {
+            try {
+                const res = await fetch('/api/index.php?action=settings');
+                const data = await res.json();
+                this.settings = data.settings || {};
+                this.refreshLucide();
+            } catch(e) { console.error(e); }
+        },
+
+        async saveSettings() {
+            await fetch('/api/index.php?action=settings', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(this.settings)
+            });
+            alert('Settings saved successfully!');
+        },
+
+        // --- ADMIN AUTH & PROFILE METHODS ---
+        async adminLogin() {
+            this.loginError = '';
+            this.isLoggingIn = true;
+            try {
+                const res = await fetch('/api/index.php?action=admin_login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(this.loginForm)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    this.isAuthenticated = true;
+                    this.currentAdmin = data.admin || {};
+                    localStorage.setItem('classypizza_admin_auth', JSON.stringify({
+                        token: data.token,
+                        admin: data.admin
+                    }));
+                    await this.refreshAll();
+                } else {
+                    this.loginError = data.error || 'Login failed. Please check credentials.';
+                }
+            } catch(e) {
+                this.loginError = 'Connection error. Please try again.';
+            } finally {
+                this.isLoggingIn = false;
+                this.refreshLucide();
+            }
+        },
+
+        adminLogout() {
+            if (confirm('Are you sure you want to sign out?')) {
+                localStorage.removeItem('classypizza_admin_auth');
+                this.isAuthenticated = false;
+                this.currentAdmin = {};
+                this.loginForm = { email: 'admin@classypizza786.com', password: '' };
+                this.refreshLucide();
+            }
+        },
+
+        async fetchAdminProfile() {
+            try {
+                const id = this.currentAdmin.id || 1;
+                const res = await fetch(`/api/index.php?action=admin_profile&id=${id}`);
+                const data = await res.json();
+                if (data.success && data.admin) {
+                    this.profileForm = {
+                        name: data.admin.name || '',
+                        email: data.admin.email || '',
+                        phone: data.admin.phone || '',
+                        role: data.admin.role || 'Super Administrator'
+                    };
+                }
+            } catch(e) { console.error(e); }
+            this.refreshLucide();
+        },
+
+        async saveAdminProfile() {
+            this.profileMessage = '';
+            this.profileError = '';
+            this.isSavingProfile = true;
+            try {
+                const id = this.currentAdmin.id || 1;
+                const res = await fetch('/api/index.php?action=admin_profile', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        id: id,
+                        name: this.profileForm.name,
+                        email: this.profileForm.email,
+                        phone: this.profileForm.phone
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    this.profileMessage = 'Profile updated successfully!';
+                    this.currentAdmin.name = this.profileForm.name;
+                    this.currentAdmin.email = this.profileForm.email;
+                    // Update stored session
+                    const stored = JSON.parse(localStorage.getItem('classypizza_admin_auth') || '{}');
+                    stored.admin = this.currentAdmin;
+                    localStorage.setItem('classypizza_admin_auth', JSON.stringify(stored));
+                } else {
+                    this.profileError = data.error || 'Failed to update profile.';
+                }
+            } catch(e) {
+                this.profileError = 'Network error while updating profile.';
+            } finally {
+                this.isSavingProfile = false;
+                this.refreshLucide();
+            }
+        },
+
+        async changeAdminPassword() {
+            this.passwordMessage = '';
+            this.passwordError = '';
+
+            if (this.passwordForm.new_password !== this.passwordForm.confirm_password) {
+                this.passwordError = 'New password and confirmation do not match.';
+                return;
+            }
+
+            this.isChangingPassword = true;
+            try {
+                const id = this.currentAdmin.id || 1;
+                const res = await fetch('/api/index.php?action=admin_change_password', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        id: id,
+                        current_password: this.passwordForm.current_password,
+                        new_password: this.passwordForm.new_password
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    this.passwordMessage = 'Password changed successfully!';
+                    this.passwordForm = { current_password: '', new_password: '', confirm_password: '' };
+                } else {
+                    this.passwordError = data.error || 'Failed to change password.';
+                }
+            } catch(e) {
+                this.passwordError = 'Network error while changing password.';
+            } finally {
+                this.isChangingPassword = false;
+                this.refreshLucide();
+            }
+        }
+    }
+}
+</script>
+</body>
+</html>

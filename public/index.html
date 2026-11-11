@@ -1,0 +1,1861 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classy Pizza 786 — Hot, Fresh, Delicious | Calgary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red:'#e51b24',
+                            redDark:'#c7131b',
+                            gold:'#f59e0b',
+                            card:'#161616',
+                            cardBorder:'#272727'
+                        }
+                    },
+                    fontFamily: {
+                        outfit:['Outfit','sans-serif'],
+                        sans:['Plus Jakarta Sans','sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak]{display:none!important}
+        *{box-sizing:border-box}
+        body{background:#0d0d0d;color:#f3f4f6;font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+        h1,h2,h3,h4,.font-display{font-family:'Outfit',sans-serif}
+        .glow-red{box-shadow:0 0 32px rgba(229,27,36,.55)}
+        .card-hover{transition:all .28s ease}
+        .card-hover:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(229,27,36,.14)}
+        ::-webkit-scrollbar{width:6px;height:6px}
+        ::-webkit-scrollbar-track{background:#111}
+        ::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:4px}
+        ::-webkit-scrollbar-thumb:hover{background:#e51b24}
+        .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in{animation:fadeIn .4s ease forwards}
+        @keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+        .slide-in{animation:slideIn .5s ease forwards}
+        @keyframes pulse-ring{0%{transform:scale(.93);box-shadow:0 0 0 0 rgba(229,27,36,.6)}70%{transform:scale(1);box-shadow:0 0 0 12px rgba(229,27,36,0)}100%{transform:scale(.93)}}
+        .pulse-ring{animation:pulse-ring 2s cubic-bezier(.455,.03,.515,.955) infinite}
+        .hero-slide{transition:opacity .7s ease,transform .7s ease}
+        .cat-pill-active{background:rgba(229,27,36,.18);border-color:#e51b24;color:#fff;box-shadow:0 2px 16px rgba(229,27,36,.18)}
+        .cat-pill{background:#1a1a1a;border-color:#272727;color:#9ca3af}
+        .cat-pill:hover{color:#fff;border-color:#555}
+        .menu-card-img{transition:transform .55s cubic-bezier(.25,.46,.45,.94)}
+        .menu-card:hover .menu-card-img{transform:scale(1.08)}
+        .stamp-badge{font-family:'Outfit',sans-serif}
+        nav a{position:relative}
+        nav a.active-nav::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:#e51b24;border-radius:2px}
+        @media(max-width:640px){.hero-h{min-height:420px}.hero-h h1{font-size:2.5rem}}
+    </style>
+</head>
+<body x-data="pizzaApp()" x-init="initData()" class="min-h-screen flex flex-col antialiased">
+
+<!-- ═══════════════════════════ ANNOUNCEMENT BAR ═══════════════════════════ -->
+<div class="bg-gradient-to-r from-[#a50d13] via-brand-red to-[#a50d13] text-white text-xs font-semibold py-2.5 px-4 text-center flex items-center justify-center gap-2.5 relative z-50">
+    <svg class="w-4 h-4 text-amber-300 animate-pulse shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.316.492-.533 1.05-.688 1.638a10.96 10.96 0 00-.332 2.11c-.01.127-.018.253-.024.378a8.384 8.384 0 01-.635-1.144 1 1 0 00-1.748.974c.484 1.258 1.252 2.37 2.197 3.255.07.066.14.13.212.193a4.01 4.01 0 00-.73 2.198 4.008 4.008 0 008 0 4.004 4.004 0 00-1.62-3.226c-.233-.18-.485-.333-.75-.456.242-.78.36-1.603.36-2.433 0-1.396-.34-2.735-.97-3.93a1 1 0 00-.458-.453zM10 13a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+    </svg>
+    <span>HOT &amp; FRESH — ORDER NOW FOR FAST DELIVERY IN CALGARY</span>
+    <span class="hidden md:inline text-white/50 mx-1">|</span>
+    <span class="hidden md:inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Calgary, AB: <a href="tel:5876015186" class="font-bold hover:underline">(587) 601-5186</a>
+    </span>
+</div>
+
+<!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+<header class="sticky top-0 z-40 bg-[#121212]/96 backdrop-blur-md border-b border-brand-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+
+        <!-- Logo -->
+        <a href="#" @click.prevent="currentView='home';window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-3 group shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-red to-[#8b0a10] flex items-center justify-center text-white shadow-lg shadow-brand-red/30 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2l9 16H3l9-16z"/>
+                    <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+                    <circle cx="9.5" cy="15.5" r="1" fill="currentColor"/>
+                    <circle cx="14.5" cy="15.5" r="1" fill="currentColor"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-baseline gap-1">
+                    <span class="font-display font-black text-[22px] tracking-tight text-white">CLASSY</span>
+                    <span class="font-display font-black text-[22px] tracking-tight text-brand-red">PIZZA</span>
+                </div>
+                <div class="text-[9px] tracking-widest uppercase font-semibold text-gray-500 -mt-0.5">Hot • Fresh • Delicious</div>
+            </div>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 font-medium text-sm">
+            <a href="#hero" @click="currentView='home'" class="text-brand-red font-semibold active-nav">Home</a>
+            <a href="#menu" @click="currentView='home'" class="text-gray-400 hover:text-white transition">Menu</a>
+            <a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a>
+        </nav>
+
+        <!-- Search -->
+        <div class="flex-1 max-w-xs relative hidden sm:block">
+            <input type="text" x-model="searchQuery"
+                placeholder="Search for pizza, burger, donair..."
+                class="w-full bg-[#1b1b1b] text-sm text-gray-200 placeholder-gray-500 rounded-full pl-10 pr-4 py-2.5 border border-brand-cardBorder focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red/40 transition"/>
+            <svg class="w-4 h-4 text-gray-500 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+        </div>
+
+        <!-- Customer Auth + Cart + CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+            <!-- Customer Account Button -->
+            <template x-if="!customerSession">
+                <button @click="openAuthModal('login')" class="text-xs bg-white/10 hover:bg-white/20 text-white font-semibold px-3 py-2 rounded-full border border-white/20 transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <span>Sign In</span>
+                </button>
+            </template>
+
+            <template x-if="customerSession">
+                <div class="relative" x-data="{ userMenuOpen: false }">
+                    <button @click="userMenuOpen = !userMenuOpen" class="flex items-center gap-2 bg-[#1e1e1e] hover:bg-[#252525] border border-brand-cardBorder px-3 py-1.5 rounded-full transition">
+                        <div class="w-6 h-6 rounded-full bg-brand-red text-white flex items-center justify-center font-bold text-xs" x-text="customerSession.name ? customerSession.name.charAt(0).toUpperCase() : 'U'"></div>
+                        <span class="text-xs font-semibold text-white max-w-[90px] truncate" x-text="customerSession.name.split(' ')[0]"></span>
+                        <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+
+                    <div x-show="userMenuOpen" @click.away="userMenuOpen = false" x-cloak
+                        class="absolute right-0 mt-2 w-48 bg-[#181818] border border-brand-cardBorder rounded-2xl shadow-2xl py-2 z-50 text-xs text-gray-300">
+                        <div class="px-4 py-2 border-b border-brand-cardBorder/60">
+                            <p class="font-bold text-white truncate" x-text="customerSession.name"></p>
+                            <p class="text-[10px] text-gray-400 truncate" x-text="customerSession.email"></p>
+                        </div>
+                        <button @click="openProfileModal(); userMenuOpen = false" class="w-full text-left px-4 py-2 hover:bg-white/5 flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            My Profile & Orders
+                        </button>
+                        <button @click="customerLogout(); userMenuOpen = false" class="w-full text-left px-4 py-2 hover:bg-white/5 text-rose-400 flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Cart Button -->
+            <button @click="isCartOpen=true" class="relative p-2.5 rounded-full bg-[#1e1e1e] border border-brand-cardBorder text-gray-400 hover:text-white hover:border-brand-red transition group" aria-label="Cart">
+                <svg class="w-5 h-5 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <span x-show="cartTotalCount>0" x-text="cartTotalCount"
+                    class="absolute -top-1.5 -right-1.5 bg-brand-red text-white text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#121212] pulse-ring"></span>
+            </button>
+            <a href="#menu" @click="currentView='home'" class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-brand-red/30 hover:shadow-brand-red/50 transition transform hover:-translate-y-0.5">
+                Order Now
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Search -->
+<div class="sm:hidden px-4 py-2.5 bg-[#161616] border-b border-brand-cardBorder">
+    <div class="relative">
+        <input type="text" x-model="searchQuery" placeholder="Search pizza, donair, burger..."
+            class="w-full bg-[#1f1f1f] text-sm text-gray-200 placeholder-gray-500 rounded-full pl-10 pr-4 py-2.5 border border-brand-cardBorder focus:outline-none focus:border-brand-red"/>
+        <svg class="w-4 h-4 text-gray-500 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<div x-show="currentView === 'home'">
+<section id="hero" class="relative overflow-hidden border-b border-brand-cardBorder flex items-center min-h-[300px] sm:min-h-[350px] lg:min-h-[380px]"
+    @mouseenter="stopHeroTimer()" @mouseleave="startHeroTimer()">
+
+    <!-- Slides container -->
+    <div class="absolute inset-0">
+        <template x-for="(slide, sIdx) in heroSlides" :key="sIdx">
+            <div class="absolute inset-0 transition-opacity duration-700 ease-in-out"
+                :class="currentSlide === sIdx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'">
+                <img :src="slide.image" :alt="slide.title"
+                    class="w-full h-full object-cover object-center transform transition-transform duration-1000 ease-out"
+                    :class="currentSlide === sIdx ? 'scale-100' : 'scale-105'"/>
+                <!-- Left-heavy dark overlay for text readability -->
+                <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/30"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
+            </div>
+        </template>
+    </div>
+
+    <!-- Prev / Next arrows -->
+    <button @click="prevSlide()" class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/60 border border-white/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-brand-red hover:border-brand-red transition shadow-lg">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button @click="nextSlide()" class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/60 border border-white/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-brand-red hover:border-brand-red transition shadow-lg">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <!-- Content -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="max-w-xl space-y-3">
+            <!-- Tag pill with SVG Icon -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-red/20 border border-brand-red/40 text-brand-red text-xs font-bold tracking-widest uppercase backdrop-blur-sm fade-in">
+                <svg class="w-3.5 h-3.5 text-brand-red" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <span x-text="heroSlides[currentSlide]?.tag || 'Hot & Fresh Quality'"></span>
+            </div>
+
+            <h1 class="font-display font-black text-2xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.15] text-white drop-shadow-xl fade-in"
+                x-html="heroSlides[currentSlide]?.titleHtml || 'DELICIOUS <span class=\'text-brand-red\'>PIZZA</span> AT YOUR DOORSTEP'">
+            </h1>
+
+            <p class="text-gray-200 text-xs sm:text-sm max-w-md leading-relaxed fade-in"
+                x-text="heroSlides[currentSlide]?.subtitle || 'Order your favourite pizza, authentic donair, burgers and more with fast delivery in Calgary.'">
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 fade-in">
+                <a href="#menu" class="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redDark text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full shadow-lg shadow-brand-red/50 hover:scale-105 transition transform">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    Order Now
+                </a>
+                <a href="#menu" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full border border-white/30 hover:border-white/60 transition">
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide Indicators / Dots -->
+    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+        <template x-for="(s, sIdx) in heroSlides" :key="sIdx">
+            <button @click="goToSlide(sIdx)"
+                class="h-2 rounded-full transition-all duration-300"
+                :class="currentSlide === sIdx ? 'w-6 bg-brand-red' : 'w-2 bg-white/40 hover:bg-white/70'"></button>
+        </template>
+    </div>
+</section>
+
+<!-- ═══════════════════════════ CATEGORY PILLS ═══════════════════════════ -->
+<div class="sticky top-[72px] z-30 bg-[#121212]/96 backdrop-blur-md border-b border-brand-cardBorder py-3.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-center gap-4 sm:gap-6 overflow-x-auto pb-1 px-2" style="scrollbar-width:none;-ms-overflow-style:none">
+            <template x-for="cat in categories" :key="cat.id">
+                <button @click="activeCategory=cat.id; searchQuery=''"
+                    class="flex flex-col items-center gap-2 shrink-0 py-2.5 px-5 sm:px-6 rounded-2xl border text-xs sm:text-sm font-bold tracking-wide transition-all duration-200"
+                    :class="activeCategory===cat.id ? 'cat-pill-active' : 'cat-pill'">
+                    <!-- Category image / icon -->
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden flex items-center justify-center shadow-inner"
+                        :class="activeCategory===cat.id ? 'bg-brand-red/25 ring-2 ring-brand-red/50' : 'bg-[#232323]'">
+                        <img :src="cat.img" :alt="cat.name" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <span x-text="cat.name" class="whitespace-nowrap font-medium"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>
+<!-- ═══════════════════════════ MENU SECTION ═══════════════════════════ -->
+<main id="menu" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+    <!-- Section Header -->
+    <div class="flex items-end justify-between mb-7">
+        <div>
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-1 h-6 rounded-full bg-brand-red"></div>
+                <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Our Menu</span>
+            </div>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-white"
+                x-text="activeCategory === 'all' ? 'Popular Pizzas & Specialties' : (categories.find(c=>c.id===activeCategory)?.label || 'Menu')"></h2>
+            <p class="text-xs text-gray-500 mt-1">Our most loved items, made with fresh ingredients and bold flavours.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="#menu" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-brand-red hover:text-white transition">
+                View All
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <!-- Nav arrows -->
+            <div class="flex gap-1.5">
+                <button class="w-8 h-8 rounded-full bg-[#1a1a1a] border border-brand-cardBorder flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-500 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button class="w-8 h-8 rounded-full bg-[#1a1a1a] border border-brand-cardBorder flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-500 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+            <button @click="activeCategory='all';searchQuery=''" x-show="activeCategory!=='all'||searchQuery"
+                class="text-[11px] font-bold text-brand-red hover:text-white bg-brand-red/10 hover:bg-brand-red/20 border border-brand-red/30 px-3 py-1.5 rounded-full transition">
+                Clear ×
+            </button>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 lg:gap-8 row-gap-8">
+        <template x-for="item in filteredItems" :key="item.id">
+            <div class="menu-card group bg-brand-card rounded-2xl border border-brand-cardBorder card-hover flex flex-col overflow-hidden cursor-pointer"
+                @click="openProductDetails(item)">
+
+                <!-- Image -->
+                <div class="relative h-48 bg-[#202020] overflow-hidden">
+                    <img :src="item.image || getCategoryPlaceholder(item.category)" :alt="item.name"
+                        class="menu-card-img w-full h-full object-cover"
+                        loading="lazy"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#161616]/90 via-[#161616]/10 to-transparent"></div>
+
+                    <!-- Badge -->
+                    <template x-if="item.badge">
+                        <span class="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg shadow-lg"
+                            :class="{
+                                'bg-brand-gold text-black': item.badge==='CUSTOMIZE',
+                                'bg-brand-red text-white':  item.badge==='CHEF PICK',
+                                'bg-green-500 text-white':  item.badge==='POPULAR'
+                            }"
+                            x-text="item.badge"></span>
+                    </template>
+
+                    <!-- Price on image -->
+                    <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                        <span class="font-display font-black text-xl text-white drop-shadow-lg" x-text="`CA$${item.minPrice.toFixed(2)}`"></span>
+                        <span class="text-[10px] text-gray-300 font-semibold bg-black/50 px-2 py-0.5 rounded-full" x-show="item.variants && item.variants.length > 1" x-text="`${item.variants.length} sizes`"></span>
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div class="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-white group-hover:text-brand-red transition leading-snug" x-text="item.name"></h3>
+                        <p class="text-[11px] text-gray-500 mt-1.5 line-clamp-2 leading-relaxed"
+                            x-text="item.description || 'Authentic Calgary recipe prepared with fresh hand-picked ingredients.'"></p>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="pt-3 mt-3 border-t border-brand-cardBorder/60 flex items-center justify-between gap-2">
+                        <div class="text-[10px] text-gray-500 font-medium flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            15-30 min
+                        </div>
+                        <!-- Add with Quantity Options -->
+                        <div class="flex items-center gap-1.5" @click.stop>
+                            <template x-if="getItemCartQty(item) === 0">
+                                <button class="inline-flex items-center gap-1.5 bg-brand-red hover:bg-brand-redDark text-white text-xs font-black px-3.5 py-1.5 rounded-xl transition shadow-md shadow-brand-red/30 active:scale-95"
+                                    @click="openProductDetails(item)">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Add
+                                </button>
+                            </template>
+                            <template x-if="getItemCartQty(item) > 0">
+                                <div class="inline-flex items-center bg-[#242424] border border-brand-cardBorder rounded-xl overflow-hidden shadow-sm">
+                                    <button @click="decreaseItemQty(item)" class="w-7 h-7 flex items-center justify-center text-gray-300 hover:text-white font-bold hover:bg-white/10 transition text-sm">-</button>
+                                    <span class="w-6 text-center text-xs font-black text-brand-red" x-text="getItemCartQty(item)"></span>
+                                    <button @click="increaseItemQty(item)" class="w-7 h-7 flex items-center justify-center text-gray-300 hover:text-white font-bold hover:bg-white/10 transition text-sm">+</button>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <!-- Empty State -->
+    <div x-show="filteredItems.length===0" class="text-center py-24 bg-brand-card rounded-3xl border border-brand-cardBorder mt-6">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">No matching items</h3>
+        <p class="text-sm text-gray-400 mt-1">Try a different search or category.</p>
+        <button @click="activeCategory='all';searchQuery=''" class="mt-5 bg-brand-red text-white text-xs font-bold px-5 py-2.5 rounded-full hover:bg-brand-redDark transition">
+            Reset Filters
+        </button>
+    </div>
+</main>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer id="contact" class="bg-[#090909] border-t border-brand-cardBorder pt-12 pb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-brand-cardBorder">
+
+            <!-- Brand -->
+            <div class="space-y-4 md:col-span-1">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-red to-[#8b0a10] flex items-center justify-center text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2l9 16H3l9-16z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-display font-black text-lg text-white">CLASSY PIZZA 786</div>
+                        <div class="text-[9px] text-gray-500 tracking-widest uppercase">Calgary, AB</div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Calgary's premier spot for gourmet specialty pizzas, donairs, chicken wings, burgers and combo deals.
+                </p>
+                <div class="flex gap-3">
+                    <a href="tel:5876015186" class="w-9 h-9 rounded-full bg-brand-card border border-brand-cardBorder flex items-center justify-center text-gray-400 hover:text-brand-red hover:border-brand-red transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-card border border-brand-cardBorder flex items-center justify-center text-gray-400 hover:text-brand-red hover:border-brand-red transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-brand-card border border-brand-cardBorder flex items-center justify-center text-gray-400 hover:text-brand-red hover:border-brand-red transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke-width="2"/><circle cx="18" cy="6" r="1" fill="currentColor"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Menu Links -->
+            <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-widest mb-4">Menu</h4>
+                <ul class="space-y-2.5 text-xs text-gray-400">
+                    <li><a href="#menu" @click="activeCategory='pizza'"   class="hover:text-brand-red transition flex items-center gap-2">Specialty Pizzas</a></li>
+                    <li><a href="#menu" @click="activeCategory='donair'"  class="hover:text-brand-red transition flex items-center gap-2">Donair &amp; Shawarma</a></li>
+                    <li><a href="#menu" @click="activeCategory='burgers'" class="hover:text-brand-red transition flex items-center gap-2">Burgers</a></li>
+                    <li><a href="#menu" @click="activeCategory='specials'" class="hover:text-brand-red transition flex items-center gap-2">Classy Specials</a></li>
+                    <li><a href="#menu" @click="activeCategory='combos'"  class="hover:text-brand-red transition flex items-center gap-2">Combo Deals</a></li>
+                </ul>
+            </div>
+
+            <!-- Location -->
+            <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-widest mb-4">Location</h4>
+                <div class="text-xs text-gray-400 leading-relaxed space-y-2.5">
+                    <p class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Suite 6, 4527 8 Ave SE<br>Calgary, AB T2A 0A7, Canada</span>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <a href="tel:5876015186" class="hover:text-white transition font-medium">+1 (587) 601-5186</a>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <a href="tel:5874705777" class="hover:text-white transition font-medium">+1 (587) 470-5777</a>
+                    </p>
+                    <div class="flex items-center gap-2 text-green-400 font-semibold mt-2">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        Open — Delivery &amp; Pickup
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment + Promo -->
+            <div>
+                <h4 class="font-bold text-white text-xs uppercase tracking-widest mb-4">We Accept</h4>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="px-3 py-1.5 bg-[#1a1a1a] rounded-lg border border-gray-800 text-gray-300">Visa</span>
+                    <span class="px-3 py-1.5 bg-[#1a1a1a] rounded-lg border border-gray-800 text-gray-300">Mastercard</span>
+                    <span class="px-3 py-1.5 bg-[#1a1a1a] rounded-lg border border-gray-800 text-gray-300">Debit</span>
+                    <span class="px-3 py-1.5 bg-[#1a1a1a] rounded-lg border border-gray-800 text-gray-300">Cash</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-600">
+            <p>&copy; 2026 Classy Pizza 786. All Rights Reserved.</p>
+            <p class="text-gray-700">classypizza786.com • Calgary, AB, Canada</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════════════════════ PRODUCT DETAILS PAGE (NOT POPUP) ═══════════════════════════ -->
+<div x-show="currentView === 'product'" x-cloak class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full fade-in">
+    <!-- Breadcrumb & Back -->
+    <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-cardBorder">
+        <button @click="closeProductDetails()"
+            class="inline-flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-brand-red bg-white/5 hover:bg-brand-red/10 border border-brand-cardBorder hover:border-brand-red/40 px-4 py-2 rounded-xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span>Back to Menu</span>
+        </button>
+        <div class="flex items-center gap-2 text-xs text-gray-500">
+            <span class="cursor-pointer hover:text-white" @click="closeProductDetails()">Menu</span>
+            <span>/</span>
+            <span class="text-brand-red font-semibold capitalize" x-text="selectedItem?.category || 'Specialty'"></span>
+            <span>/</span>
+            <span class="text-gray-300 font-bold truncate max-w-[150px] sm:max-w-none" x-text="selectedItem?.name"></span>
+        </div>
+    </div>
+
+    <!-- Product Layout Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Product Image Showcase -->
+        <div class="lg:col-span-6 space-y-4">
+            <div class="relative bg-gradient-to-b from-[#222] to-[#151515] rounded-3xl border border-brand-cardBorder overflow-hidden shadow-2xl group">
+                <img :src="selectedItem?.image || getCategoryPlaceholder(selectedItem?.category)"
+                    :alt="selectedItem?.name"
+                    class="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition duration-500"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"></div>
+
+                <!-- Badge -->
+                <template x-if="selectedItem?.badge">
+                    <span class="absolute top-4 left-4 text-xs font-black uppercase tracking-wider px-3 py-1.5 rounded-xl shadow-lg"
+                        :class="{
+                            'bg-brand-gold text-black': selectedItem?.badge==='CUSTOMIZE',
+                            'bg-brand-red text-white':  selectedItem?.badge==='CHEF PICK',
+                            'bg-green-500 text-white':  selectedItem?.badge==='POPULAR'
+                        }"
+                        x-text="selectedItem?.badge"></span>
+                </template>
+
+                <!-- Store Info Tag -->
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs">
+                    <span class="bg-black/70 backdrop-blur-md text-gray-200 px-3 py-1.5 rounded-xl border border-white/10 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Freshly Prepared • 15-30 min
+                    </span>
+                    <span class="bg-brand-red text-white font-bold px-3 py-1.5 rounded-xl shadow-md">
+                        Calgary, AB
+                    </span>
+                </div>
+            </div>
+
+            <!-- Features Row -->
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-[#181818] border border-brand-cardBorder rounded-2xl p-3">
+                    <div class="text-brand-red font-bold text-xs">100% Halal</div>
+                    <div class="text-[10px] text-gray-500 mt-0.5">Certified Ingredients</div>
+                </div>
+                <div class="bg-[#181818] border border-brand-cardBorder rounded-2xl p-3">
+                    <div class="text-amber-400 font-bold text-xs">Daily Fresh</div>
+                    <div class="text-[10px] text-gray-500 mt-0.5">Handcrafted Dough</div>
+                </div>
+                <div class="bg-[#181818] border border-brand-cardBorder rounded-2xl p-3">
+                    <div class="text-emerald-400 font-bold text-xs">Fast Delivery</div>
+                    <div class="text-[10px] text-gray-500 mt-0.5">Doorstep in Calgary</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Details, Options, and Add to Order -->
+        <div class="lg:col-span-6 bg-brand-card rounded-3xl border border-brand-cardBorder p-6 sm:p-8 space-y-6 shadow-2xl">
+            <!-- Title & Price -->
+            <div class="space-y-2 border-b border-brand-cardBorder pb-5">
+                <div class="flex items-start justify-between gap-4">
+                    <h1 class="font-display font-black text-2xl sm:text-3xl text-white tracking-tight leading-tight" x-text="selectedItem?.name"></h1>
+                    <div class="text-right shrink-0">
+                        <div class="text-xs text-gray-400 uppercase font-semibold">Price</div>
+                        <div class="font-display font-black text-2xl sm:text-3xl text-brand-red font-mono"
+                            x-text="`CA$${((selectedVariant?.Price || selectedItem?.minPrice || 0) * itemQuantity).toFixed(2)}`"></div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-300 leading-relaxed pt-1"
+                    x-text="selectedItem?.description || 'Authentic Calgary recipe made with rich signature sauce, real melted mozzarella, and premium fresh toppings.'"></p>
+            </div>
+
+            <!-- Size Selection (if multiple variants) -->
+            <div x-show="selectedItem?.variants && selectedItem?.variants.length > 1" class="space-y-3">
+                <label class="block text-xs font-bold uppercase tracking-widest text-gray-300">Select Size</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <template x-for="(v, idx) in (selectedItem?.variants || [])" :key="idx">
+                        <button type="button" @click="selectedVariant = v"
+                            class="p-3.5 rounded-2xl border text-left flex flex-col justify-between gap-1.5 transition active:scale-95"
+                            :class="selectedVariant?.VariantName === v.VariantName
+                                ? 'bg-brand-red/15 border-brand-red text-white shadow-lg shadow-brand-red/20'
+                                : 'bg-[#202020] border-brand-cardBorder text-gray-400 hover:text-white hover:border-gray-600'">
+                            <span class="font-bold text-xs" x-text="v.VariantName"></span>
+                            <span class="font-black text-brand-red text-sm" x-text="`CA$${v.Price.toFixed(2)}`"></span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Single Size Tag (if only 1 variant or standard) -->
+            <div x-show="!selectedItem?.variants || selectedItem?.variants.length <= 1" class="flex items-center gap-2 text-xs text-gray-400">
+                <span class="font-bold text-gray-300">Portion:</span>
+                <span class="bg-white/5 border border-brand-cardBorder px-3 py-1 rounded-lg text-gray-200 font-semibold"
+                    x-text="selectedVariant?.VariantName || 'Standard Serving'"></span>
+            </div>
+
+            <!-- Delivery Note -->
+            <div class="p-3.5 rounded-2xl bg-[#1e1e1e] border border-brand-cardBorder flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2 text-gray-300">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>Delivery Charges: <strong>CA$6.00 flat</strong> across Calgary</span>
+                </div>
+                <span class="text-[11px] text-gray-500">Pickup = Free</span>
+            </div>
+
+            <!-- Quantity & Add to Cart Action -->
+            <div class="space-y-3 pt-2 border-t border-brand-cardBorder">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center bg-[#202020] border border-brand-cardBorder rounded-2xl overflow-hidden p-1">
+                        <button @click="if(itemQuantity > 1) itemQuantity--"
+                            class="w-11 h-11 flex items-center justify-center text-gray-400 hover:text-white font-bold text-xl hover:bg-white/5 rounded-xl transition">-</button>
+                        <span class="w-12 text-center text-base font-black text-white font-mono" x-text="itemQuantity"></span>
+                        <button @click="itemQuantity++"
+                            class="w-11 h-11 flex items-center justify-center text-gray-400 hover:text-white font-bold text-xl hover:bg-white/5 rounded-xl transition">+</button>
+                    </div>
+
+                    <button @click="addToCartFromCustomizer()"
+                        class="flex-1 bg-brand-red hover:bg-brand-redDark text-white font-black text-base py-3.5 px-6 rounded-2xl transition shadow-xl shadow-brand-red/40 flex items-center justify-center gap-2.5 active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span>Add to Order</span>
+                        <span class="opacity-90 font-mono text-sm" x-text="`• CA$${((selectedVariant?.Price || selectedItem?.minPrice || 0) * itemQuantity).toFixed(2)}`"></span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-gray-400 pt-1">
+                    <button @click="closeProductDetails()" class="hover:text-white underline">← Continue Shopping</button>
+                    <button @click="triggerCheckout()" x-show="cart.length > 0" class="text-brand-red font-bold hover:underline">Go to Checkout →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ CART DRAWER ═══════════════════════════ -->
+<div x-show="isCartOpen" x-cloak class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overflow-hidden">
+    <div class="absolute inset-y-0 right-0 flex">
+        <div @click.away="isCartOpen=false" class="w-screen max-w-md bg-[#161616] border-l border-brand-cardBorder flex flex-col shadow-2xl">
+
+            <!-- Cart Header -->
+            <div class="p-5 border-b border-brand-cardBorder flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <h3 class="font-display font-black text-xl text-white">Your Order</h3>
+                    <span class="bg-brand-red text-white text-xs font-black px-2.5 py-0.5 rounded-full" x-text="cartTotalCount"></span>
+                </div>
+                <button @click="isCartOpen=false" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-3">
+                <template x-for="(ci,idx) in cart" :key="idx">
+                    <div class="bg-[#1f1f1f] rounded-2xl p-3.5 border border-brand-cardBorder flex items-center gap-3">
+                        <img :src="ci.image||getCategoryPlaceholder(ci.category)" class="w-14 h-14 object-cover rounded-xl bg-[#2a2a2a] shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-white truncate" x-text="ci.name"></h4>
+                            <div class="text-[11px] text-gray-500 mt-0.5" x-text="ci.size"></div>
+                            <div class="text-sm font-black text-brand-red mt-0.5" x-text="`CA$${(ci.price*ci.qty).toFixed(2)}`"></div>
+                        </div>
+                        <div class="flex items-center bg-[#151515] border border-brand-cardBorder rounded-xl overflow-hidden">
+                            <button @click="decreaseCartItem(idx)" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white font-bold transition">-</button>
+                            <span class="w-6 text-center text-xs font-black text-white" x-text="ci.qty"></span>
+                            <button @click="increaseCartItem(idx)" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white font-bold transition">+</button>
+                        </div>
+                    </div>
+                </template>
+
+                <div x-show="cart.length===0" class="text-center py-24">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400">
+                        <svg class="w-8 h-8 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2l9 16H3l9-16z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-bold text-white text-lg">Your cart is empty!</h4>
+                    <p class="text-xs text-gray-400 mt-1">Browse our delicious menu and add your favourites.</p>
+                    <button @click="isCartOpen=false;document.getElementById('menu').scrollIntoView({behavior:'smooth'})"
+                        class="mt-5 bg-brand-red text-white text-xs font-bold px-5 py-2.5 rounded-full hover:bg-brand-redDark transition">
+                        Explore Menu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div x-show="cart.length>0" class="p-5 border-t border-brand-cardBorder bg-[#141414] space-y-2.5">
+                <div class="flex justify-between text-xs text-gray-400">
+                    <span>Subtotal</span>
+                    <span class="text-white font-semibold" x-text="`CA$${cartSubtotal.toFixed(2)}`"></span>
+                </div>
+                <div class="flex justify-between text-xs text-gray-400">
+                    <span>Delivery Charges</span>
+                    <span class="text-white font-semibold">CA$6.00</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-white border-t border-brand-cardBorder/60 pt-2.5 mt-1">
+                    <span>Total</span>
+                    <span class="text-brand-red" x-text="`CA$${(cartSubtotal + 6).toFixed(2)}`"></span>
+                </div>
+                <button @click="triggerCheckout()"
+                    class="w-full bg-brand-red hover:bg-brand-redDark text-white font-black py-4 rounded-2xl transition shadow-xl shadow-brand-red/40 text-sm flex items-center justify-center gap-2 mt-1 active:scale-95">
+                    <span>Proceed to Checkout</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+                <p class="text-center text-[10px] text-gray-500 pt-1 flex items-center justify-center gap-1.5">
+                    <svg class="w-3 h-3 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    Call us: <a href="tel:5876015186" class="text-brand-red hover:underline">(587) 601-5186</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ CHECKOUT MODAL / PAGE (GUEST & CUSTOMER) ═══════════════════════════ -->
+<!-- ═══════════════════════════ PROPER CHECKOUT PAGE (NOT POPUP) ═══════════════════════════ -->
+<div x-show="currentView === 'checkout'" x-cloak class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full fade-in">
+    <!-- Header / Breadcrumb -->
+    <div class="flex items-center justify-between mb-8 pb-4 border-b border-brand-cardBorder">
+        <button @click="currentView = 'home'; window.scrollTo({top:0, behavior:'smooth'})"
+            class="inline-flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white bg-white/5 border border-brand-cardBorder px-4 py-2 rounded-xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span>Back to Menu</span>
+        </button>
+        <div class="flex items-center gap-2 text-xs text-gray-400">
+            <span class="cursor-pointer hover:text-white" @click="currentView = 'home'">Menu</span>
+            <span>/</span>
+            <span class="text-brand-red font-bold">Checkout</span>
+        </div>
+    </div>
+
+    <!-- Empty Cart Warning -->
+    <div x-show="cart.length === 0" class="text-center py-20 bg-brand-card rounded-3xl border border-brand-cardBorder p-8 max-w-lg mx-auto space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3 class="font-display font-black text-2xl text-white">Your Cart is Empty</h3>
+        <p class="text-xs text-gray-400">Add some delicious pizzas, donair or burgers before heading to checkout!</p>
+        <button @click="currentView = 'home'; window.scrollTo({top:0, behavior:'smooth'})"
+            class="bg-brand-red hover:bg-brand-redDark text-white font-bold text-xs px-6 py-3 rounded-xl transition shadow-lg shadow-brand-red/30">
+            Explore Menu Now
+        </button>
+    </div>
+
+    <!-- Main Checkout Page Layout -->
+    <div x-show="cart.length > 0" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Customer Form Details (Clean White Card) -->
+        <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-2xl">
+            <!-- Form Title -->
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-black text-2xl text-slate-900">Secure Checkout</h2>
+                        <p class="text-xs text-slate-500">Classy Pizza 786 • Calgary, AB • (587) 601-5186</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full uppercase">Step 2 of 2</span>
+            </div>
+
+            <!-- Customer Login / Status -->
+            <div class="p-4 rounded-2xl border text-xs"
+                :class="customerSession ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-600'">
+                <template x-if="customerSession">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Ordering as <strong class="text-slate-900" x-text="customerSession.name"></strong> (<span x-text="customerSession.email"></span>)</span>
+                        </div>
+                        <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md font-bold uppercase tracking-wider">Account Active</span>
+                    </div>
+                </template>
+                <template x-if="!customerSession">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div>
+                            <span class="font-bold text-slate-900">Ordering as Guest</span>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Want to track orders and save address? Sign in or register in seconds.</p>
+                        </div>
+                        <button type="button" @click="openAuthModal('login')" class="bg-brand-red text-white font-bold px-3.5 py-1.5 rounded-lg hover:bg-brand-redDark transition text-xs shadow-sm">
+                            Sign In
+                        </button>
+                    </div>
+                </template>
+            </div>
+
+            <form @submit.prevent="submitOnlineOrder()" class="space-y-5">
+                <!-- Contact Details -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name *</label>
+                        <input type="text" x-model="checkoutForm.name" placeholder="John Doe"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-brand-red transition"
+                            :class="checkoutErrors.name ? 'border-red-400' : ''"/>
+                        <p x-show="checkoutErrors.name" x-text="checkoutErrors.name" class="text-red-500 text-xs mt-1"></p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+                        <input type="tel" x-model="checkoutForm.phone" placeholder="(587) 601-5186"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-brand-red transition"
+                            :class="checkoutErrors.phone ? 'border-red-400' : ''"/>
+                        <p x-show="checkoutErrors.phone" x-text="checkoutErrors.phone" class="text-red-500 text-xs mt-1"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address (Optional for Receipt)</label>
+                    <input type="email" x-model="checkoutForm.email" placeholder="john@example.com"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-brand-red transition"
+                        :class="checkoutErrors.email ? 'border-red-400' : ''"/>
+                    <p x-show="checkoutErrors.email" x-text="checkoutErrors.email" class="text-red-500 text-xs mt-1"></p>
+                </div>
+
+                <!-- Fulfillment Option: Exactly Pickup or Delivery -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wider">Order Fulfillment *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer border rounded-2xl p-3.5 flex items-center gap-3 transition"
+                            :class="checkoutForm.type === 'delivery' ? 'bg-brand-red/10 border-brand-red text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'">
+                            <input type="radio" value="delivery" x-model="checkoutForm.type" @change="calculateDeliveryFee(checkoutForm.address)" class="sr-only">
+                            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+                                :class="checkoutForm.type === 'delivery' ? 'bg-brand-red text-white' : 'bg-slate-200 text-slate-500'">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">Delivery</div>
+                                <div class="text-[11px] text-slate-500">Delivery Charges: CA$6.00</div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer border rounded-2xl p-3.5 flex items-center gap-3 transition"
+                            :class="checkoutForm.type === 'pickup' ? 'bg-brand-red/10 border-brand-red text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'">
+                            <input type="radio" value="pickup" x-model="checkoutForm.type" @change="calculateDeliveryFee('')" class="sr-only">
+                            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+                                :class="checkoutForm.type === 'pickup' ? 'bg-brand-red text-white' : 'bg-slate-200 text-slate-500'">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">Pickup</div>
+                                <div class="text-[11px] text-slate-500">Ready in 20-25 mins • Free</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Address (Only shown for delivery) -->
+                <div x-show="checkoutForm.type === 'delivery'" class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-slate-700">Delivery Address *</label>
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <input type="text" x-model="checkoutForm.address"
+                            @input.debounce.600ms="calculateDeliveryFee($event.target.value)"
+                            placeholder="Suite #, Street Address, Postal Code, Calgary"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-brand-red transition"
+                            :class="checkoutErrors.address ? 'border-red-400' : ''"/>
+                    </div>
+                    <p x-show="checkoutErrors.address" x-text="checkoutErrors.address" class="text-red-500 text-xs mt-1"></p>
+                </div>
+
+                <!-- Payment Method -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wider">Payment Method *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer border rounded-2xl p-3 flex items-center gap-2.5 transition"
+                            :class="checkoutForm.payment === 'cash' ? 'bg-brand-red/10 border-brand-red text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'">
+                            <input type="radio" value="cash" x-model="checkoutForm.payment" class="sr-only">
+                            <span class="text-sm font-semibold">Cash on <span x-text="checkoutForm.type==='delivery' ? 'Delivery' : 'Pickup'"></span></span>
+                        </label>
+                        <label class="cursor-pointer border rounded-2xl p-3 flex items-center gap-2.5 transition"
+                            :class="checkoutForm.payment === 'card' ? 'bg-brand-red/10 border-brand-red text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'">
+                            <input type="radio" value="card" x-model="checkoutForm.payment" class="sr-only">
+                            <span class="text-sm font-semibold">Card / Debit on <span x-text="checkoutForm.type==='delivery' ? 'Delivery' : 'Pickup'"></span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Special Delivery / Prep Notes</label>
+                    <input type="text" x-model="checkoutForm.notes" placeholder="e.g. Extra garlic dip, buzz #402, ring bell"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-brand-red transition"/>
+                </div>
+
+                <button type="submit" :disabled="isSubmittingOrder || cart.length===0"
+                    class="w-full bg-brand-red hover:bg-brand-redDark text-white font-black py-4 rounded-2xl transition shadow-xl shadow-brand-red/40 flex items-center justify-center gap-2 text-sm disabled:opacity-50 active:scale-95">
+                    <span x-show="!isSubmittingOrder" class="flex items-center gap-2">
+                        <span>Place Order Now</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </span>
+                    <span x-show="isSubmittingOrder" class="flex items-center gap-2">
+                        <svg class="w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        Processing Your Order...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right: Order Items & Summary (Dark Modern Card) -->
+        <div class="lg:col-span-5 bg-brand-card rounded-3xl border border-brand-cardBorder p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-brand-cardBorder pb-4">
+                <h3 class="font-display font-black text-lg text-white">Order Items</h3>
+                <span class="text-xs text-brand-red font-bold" x-text="`${cartTotalCount} items`"></span>
+            </div>
+
+            <!-- Items List -->
+            <div class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                <template x-for="(ci, idx) in cart" :key="idx">
+                    <div class="p-3 bg-[#1d1d1d] border border-brand-cardBorder rounded-2xl flex items-center gap-3">
+                        <img :src="ci.image || getCategoryPlaceholder(ci.category)" class="w-12 h-12 rounded-xl object-cover bg-black shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-xs text-white truncate" x-text="ci.name"></h4>
+                            <div class="text-[10px] text-gray-400" x-text="ci.size"></div>
+                            <div class="text-xs font-black text-brand-red font-mono mt-0.5" x-text="`CA$${(ci.price * ci.qty).toFixed(2)}`"></div>
+                        </div>
+                        <div class="flex items-center bg-black/40 border border-brand-cardBorder rounded-xl overflow-hidden">
+                            <button @click="decreaseCartItem(idx)" class="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-white font-bold transition text-xs">-</button>
+                            <span class="w-6 text-center text-xs font-black text-white" x-text="ci.qty"></span>
+                            <button @click="increaseCartItem(idx)" class="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-white font-bold transition text-xs">+</button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Price Breakdown: No GST text, Delivery Charges CA$6.00 -->
+            <div class="p-4 bg-[#141414] rounded-2xl border border-brand-cardBorder space-y-2.5 text-xs">
+                <div class="flex justify-between text-gray-400">
+                    <span>Items Subtotal</span>
+                    <span class="text-white font-mono font-semibold" x-text="`CA$${cartSubtotal.toFixed(2)}`"></span>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span x-text="checkoutForm.type === 'delivery' ? 'Delivery Charges' : 'Pickup Fee'"></span>
+                    <span x-show="checkoutForm.type === 'pickup'" class="text-emerald-400 font-bold uppercase tracking-wider">FREE</span>
+                    <span x-show="checkoutForm.type === 'delivery'" class="text-white font-mono font-semibold" x-text="`CA$${deliveryFee.toFixed(2)}`"></span>
+                </div>
+                <div class="flex justify-between text-base font-black text-white border-t border-brand-cardBorder/60 pt-3 mt-1">
+                    <span>Total Due</span>
+                    <span class="text-brand-red font-mono font-black" x-text="`CA$${(cartSubtotal + (checkoutForm.type === 'delivery' ? deliveryFee : 0)).toFixed(2)}`"></span>
+                </div>
+            </div>
+
+            <div class="p-3 bg-brand-red/10 border border-brand-red/20 rounded-xl text-[11px] text-gray-300 flex items-center gap-2">
+                <svg class="w-4 h-4 text-brand-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Fresh, hot delivery straight to your doorstep across Calgary.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ ORDER CONFIRMATION PAGE / MODAL ═══════════════════════════ -->
+<div x-show="isConfirmationOpen" x-cloak class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#181818] border border-brand-cardBorder rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl text-center my-6">
+        <!-- Success Animation Circle -->
+        <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/20 animate-pulse">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+
+        <div class="space-y-1.5">
+            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">Order Confirmed</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-white">Thank You for Your Order!</h2>
+            <p class="text-xs text-gray-400">We've received your order and the kitchen has begun preparation.</p>
+        </div>
+
+        <!-- Order Summary Card -->
+        <div class="bg-[#121212] rounded-2xl border border-brand-cardBorder p-4 sm:p-5 text-left space-y-3.5">
+            <div class="flex items-center justify-between border-b border-brand-cardBorder/60 pb-3">
+                <div>
+                    <span class="text-[10px] text-gray-400 uppercase font-semibold">Order Number</span>
+                    <div class="font-mono font-black text-lg text-brand-red" x-text="confirmedOrder?.order_number"></div>
+                </div>
+                <div class="text-right">
+                    <span class="text-[10px] text-gray-400 uppercase font-semibold">Fulfillment</span>
+                    <div class="font-bold text-sm text-white capitalize" x-text="confirmedOrder?.delivery_type"></div>
+                </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Customer Name:</span>
+                    <span class="font-bold text-white" x-text="confirmedOrder?.customer_name"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Phone:</span>
+                    <span class="font-bold text-white" x-text="confirmedOrder?.customer_phone"></span>
+                </div>
+                <template x-if="confirmedOrder?.delivery_address">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-400 shrink-0">Address:</span>
+                        <span class="font-medium text-white text-right" x-text="confirmedOrder?.delivery_address"></span>
+                    </div>
+                </template>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">Payment:</span>
+                    <span class="font-bold text-white uppercase" x-text="confirmedOrder?.payment_method"></span>
+                </div>
+            </div>
+
+            <!-- Ordered Items List -->
+            <div class="border-t border-brand-cardBorder/60 pt-3">
+                <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2 block">Order Items</span>
+                <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                    <template x-for="(it, i) in (confirmedOrder?.items || [])" :key="i">
+                        <div class="flex items-center justify-between text-xs text-gray-300">
+                            <span class="truncate"><span class="font-bold text-white" x-text="`${it.qty}x`"></span> <span x-text="it.name"></span> <span class="text-gray-500" x-text="`(${it.size})`"></span></span>
+                            <span class="font-mono text-white font-semibold ml-2" x-text="`CA$${(it.price * it.qty).toFixed(2)}`"></span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="border-t border-brand-cardBorder/60 pt-3 flex justify-between items-center">
+                <span class="font-bold text-white">Total Paid / Due:</span>
+                <span class="font-display font-black text-xl text-brand-red font-mono" x-text="`CA$${parseFloat(confirmedOrder?.total || 0).toFixed(2)}`"></span>
+            </div>
+        </div>
+
+        <div class="text-xs text-gray-400 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span>Questions? Call the store at <a href="tel:5876015186" class="text-brand-red font-bold hover:underline">(587) 601-5186</a></span>
+        </div>
+
+        <button @click="isConfirmationOpen=false; currentView=\x27home\x27; window.scrollTo({top:0,behavior:\x27smooth\x27})"
+            class="w-full bg-brand-red hover:bg-brand-redDark text-white font-bold py-3.5 rounded-2xl transition shadow-lg shadow-brand-red/30">
+            Back to Home
+        </button>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ CUSTOMER AUTH MODAL (LOGIN & SIGN UP) ═══════════════════════════ -->
+<div x-show="isAuthModalOpen" x-cloak class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div @click.away="isAuthModalOpen=false" class="bg-[#181818] border border-brand-cardBorder rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+        <!-- Tab selector -->
+        <div class="flex items-center justify-between border-b border-brand-cardBorder pb-3">
+            <div class="flex items-center gap-2">
+                <button @click="authMode='login'" class="text-sm font-bold pb-1 transition border-b-2"
+                    :class="authMode==='login' ? 'text-white border-brand-red' : 'text-gray-400 border-transparent hover:text-white'">
+                    Customer Sign In
+                </button>
+                <button @click="authMode='register'" class="text-sm font-bold pb-1 transition border-b-2"
+                    :class="authMode==='register' ? 'text-white border-brand-red' : 'text-gray-400 border-transparent hover:text-white'">
+                    Create Account
+                </button>
+            </div>
+            <button @click="isAuthModalOpen=false" class="text-gray-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div x-show="authError" class="p-3 rounded-xl bg-rose-950/40 border border-rose-800 text-rose-300 text-xs font-semibold" x-text="authError"></div>
+
+        <!-- Login Form -->
+        <form x-show="authMode==='login'" @submit.prevent="customerLogin()" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Email Address *</label>
+                <input type="email" x-model="customerLoginForm.email" required placeholder="you@example.com"
+                    class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Password *</label>
+                <input type="password" x-model="customerLoginForm.password" required placeholder="••••••••"
+                    class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+            </div>
+
+            <button type="submit" :disabled="isSubmittingAuth"
+                class="w-full bg-brand-red hover:bg-brand-redDark text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-brand-red/30 flex items-center justify-center gap-2 text-sm disabled:opacity-50">
+                <span x-show="!isSubmittingAuth">Sign In</span>
+                <span x-show="isSubmittingAuth">Signing in...</span>
+            </button>
+
+            <p class="text-center text-xs text-gray-400">
+                Don't have an account? <a href="#" @click.prevent="authMode='register'" class="text-brand-red hover:underline font-semibold">Sign up now</a>
+            </p>
+        </form>
+
+        <!-- Register Form -->
+        <form x-show="authMode==='register'" @submit.prevent="customerRegister()" class="space-y-3.5">
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Full Name *</label>
+                <input type="text" x-model="customerRegisterForm.name" required placeholder="John Doe"
+                    class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Email *</label>
+                    <input type="email" x-model="customerRegisterForm.email" required placeholder="you@example.com"
+                        class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Phone *</label>
+                    <input type="tel" x-model="customerRegisterForm.phone" required placeholder="(587) 000-0000"
+                        class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Password *</label>
+                <input type="password" x-model="customerRegisterForm.password" required minlength="6" placeholder="At least 6 characters"
+                    class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Default Delivery Address</label>
+                <input type="text" x-model="customerRegisterForm.address" placeholder="Calgary street & postal"
+                    class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+            </div>
+
+            <button type="submit" :disabled="isSubmittingAuth"
+                class="w-full bg-brand-red hover:bg-brand-redDark text-white font-bold py-3 rounded-xl transition shadow-lg shadow-brand-red/30 flex items-center justify-center gap-2 text-sm disabled:opacity-50">
+                <span x-show="!isSubmittingAuth">Create Account</span>
+                <span x-show="isSubmittingAuth">Creating account...</span>
+            </button>
+
+            <p class="text-center text-xs text-gray-400">
+                Already registered? <a href="#" @click.prevent="authMode='login'" class="text-brand-red hover:underline font-semibold">Sign In</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<!-- ═══════════════════════════ CUSTOMER PROFILE MODAL ═══════════════════════════ -->
+<div x-show="isProfileModalOpen" x-cloak class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div @click.away="isProfileModalOpen=false" class="bg-[#181818] border border-brand-cardBorder rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl my-6 max-h-[90vh] overflow-y-auto">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-brand-cardBorder pb-3 mb-1">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-brand-red/20 text-brand-red flex items-center justify-center font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-display font-black text-xl text-white">My Account</h3>
+                    <p class="text-xs text-gray-400" x-text="customerSession?.email"></p>
+                </div>
+            </div>
+            <button @click="isProfileModalOpen=false" class="text-gray-400 hover:text-white p-1">&#x2715;</button>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex border-b border-brand-cardBorder mb-5">
+            <button @click="profileTab='profile'"
+                class="px-4 py-2.5 text-sm font-bold transition border-b-2 -mb-px"
+                :class="profileTab==='profile' ? 'border-brand-red text-white' : 'border-transparent text-gray-400 hover:text-white'">
+                My Profile
+            </button>
+            <button @click="profileTab='orders'"
+                class="px-4 py-2.5 text-sm font-bold transition border-b-2 -mb-px"
+                :class="profileTab==='orders' ? 'border-brand-red text-white' : 'border-transparent text-gray-400 hover:text-white'">
+                My Orders
+            </button>
+        </div>
+
+        <!-- MY PROFILE TAB -->
+        <div x-show="profileTab==='profile'" class="space-y-3.5">
+            <div x-show="profileFeedback" class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-800 text-emerald-300 text-xs font-semibold" x-text="profileFeedback"></div>
+
+            <form @submit.prevent="updateCustomerProfile()" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Full Name *</label>
+                    <input type="text" x-model="profileForm.name" required class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Phone Number</label>
+                    <input type="tel" x-model="profileForm.phone" class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Saved Delivery Address</label>
+                    <input type="text" x-model="profileForm.address" placeholder="Calgary street address &amp; postal" class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">New Password (leave blank to keep unchanged)</label>
+                    <input type="password" x-model="profileForm.new_password" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" minlength="6" class="w-full bg-[#222] border border-brand-cardBorder rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-red transition"/>
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
+                    <button type="button" @click="customerLogout()" class="text-xs text-rose-400 hover:text-rose-300 hover:underline">
+                        Sign Out
+                    </button>
+                    <button type="submit" class="bg-brand-red hover:bg-brand-redDark text-white font-bold px-6 py-2.5 rounded-xl text-xs transition shadow-lg shadow-brand-red/30">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- MY ORDERS TAB -->
+        <div x-show="profileTab==='orders'" class="space-y-3">
+            <div x-show="customerOrders.length===0" class="text-center py-10 text-xs text-gray-500 bg-[#121212] rounded-xl border border-brand-cardBorder">
+                <svg class="w-10 h-10 text-gray-700 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                No past orders found.
+            </div>
+            <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                <template x-for="ord in customerOrders" :key="ord.id">
+                    <div class="p-4 bg-[#121212] border border-brand-cardBorder rounded-xl space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-mono font-black text-sm text-brand-red" x-text="ord.order_number"></span>
+                                <div class="text-[10px] text-gray-500 mt-0.5" x-text="ord.created_at"></div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="text-sm font-black text-white font-mono" x-text="`CA$${parseFloat(ord.total).toFixed(2)}`"></span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase"
+                                    :class="{
+                                        'bg-emerald-950 text-emerald-400': ord.status==='delivered' || ord.status==='completed',
+                                        'bg-yellow-950/50 text-yellow-400': ord.status==='preparing' || ord.status==='ready',
+                                        'bg-brand-red/20 text-brand-red': ord.status==='pending' || ord.status==='new',
+                                        'bg-gray-800 text-gray-400': !['delivered','completed','preparing','ready','pending','new'].includes(ord.status)
+                                    }"
+                                    x-text="ord.status"></span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400 border-t border-brand-cardBorder/50 pt-2">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+                                <span class="capitalize font-semibold text-gray-300" x-text="ord.delivery_type"></span>
+                            </span>
+                            <span class="text-gray-600">&#x2022;</span>
+                            <span x-text="ord.payment_method ? ord.payment_method.toUpperCase() : 'CASH'" class="font-semibold text-gray-300"></span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+<!-- ═══════════════════════════ CART ADDED TOAST ═══════════════════════════ -->
+<div x-show="cartAddedToast"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0 translate-y-4"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 translate-y-4"
+    x-cloak
+    class="fixed bottom-24 right-4 z-[200] bg-brand-red text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl shadow-brand-red/40 flex items-center gap-2 max-w-xs">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+    <span>Added: <span x-text="cartAddedToast"></span></span>
+</div>
+</div>
+<!-- ═══════════════════════════ APP SCRIPT ═══════════════════════════ -->
+<script>
+function pizzaApp() {
+    return {
+        currentView: 'home',
+        activeCategory: 'all',
+        searchQuery: '',
+        isCartOpen: false,
+        isCustomizerOpen: false,
+        isCheckoutModalOpen: false,
+        isSubmittingOrder: false,
+        selectedItem: null,
+        selectedVariant: null,
+        itemQuantity: 1,
+        cart: [],
+        storeSettings: {},
+        cartAddedToast: '',
+        deliveryFee: 6,
+        checkoutErrors: {},
+        currentSlide: 0,
+        heroTimer: null,
+        heroSlides: [
+            {
+                image: '/images/hero-1.jpeg',
+                tag: 'Hot & Fresh Quality',
+                titleHtml: 'DELICIOUS <span class="text-brand-red" style="text-shadow:0 0 35px rgba(229,27,36,.8)">PIZZA</span> AT YOUR DOORSTEP',
+                subtitle: 'Order your favourite pizza, authentic donair, burgers and more with fast delivery in Calgary.'
+            },
+            {
+                image: '/images/hero-2.jpeg',
+                tag: 'Authentic Taste',
+                titleHtml: 'SIZZLING <span class="text-brand-red" style="text-shadow:0 0 35px rgba(229,27,36,.8)">GOURMET</span> SPECIALTIES',
+                subtitle: 'Handcrafted with signature crusts, premium mozzarella, and fresh savory toppings.'
+            },
+            {
+                image: '/images/hero-3.jpeg',
+                tag: 'Cheesy & Loaded',
+                titleHtml: 'CALGARY\'S <span class="text-brand-red" style="text-shadow:0 0 35px rgba(229,27,36,.8)">FAVOURITE</span> CRUST',
+                subtitle: 'Loaded with generous toppings and baked to golden cheesy perfection every time.'
+            },
+            {
+                image: '/images/hero-4.jpeg',
+                tag: 'Fast Delivery',
+                titleHtml: 'FRESH PIZZA <span class="text-brand-red" style="text-shadow:0 0 35px rgba(229,27,36,.8)">MADE TO ORDER</span>',
+                subtitle: 'Order online now or call (587) 601-5186 for speedy doorstep delivery & pickup.'
+            }
+        ],
+        checkoutForm: {
+            name: '',
+            phone: '',
+            email: '',
+            type: 'delivery',
+            payment: 'cash',
+            address: '',
+            notes: ''
+        },
+
+        // Confirmation modal state
+        isConfirmationOpen: false,
+        confirmedOrder: null,
+
+        // Customer Auth & Profile state
+        customerSession: null,
+        isAuthModalOpen: false,
+        authMode: 'login', // 'login' or 'register'
+        isSubmittingAuth: false,
+        authError: '',
+        customerLoginForm: { email: '', password: '' },
+        customerRegisterForm: { name: '', email: '', phone: '', password: '', address: '' },
+        isProfileModalOpen: false,
+        profileTab: 'profile',
+        profileForm: { name: '', phone: '', address: '', new_password: '' },
+        profileFeedback: '',
+        customerOrders: [],
+
+        startHeroTimer() {
+            this.stopHeroTimer();
+            this.heroTimer = setInterval(() => {
+                this.nextSlide();
+            }, 1000);
+        },
+
+        stopHeroTimer() {
+            if (this.heroTimer) {
+                clearInterval(this.heroTimer);
+                this.heroTimer = null;
+            }
+        },
+
+        nextSlide() {
+            this.currentSlide = (this.currentSlide + 1) % this.heroSlides.length;
+        },
+
+        prevSlide() {
+            this.currentSlide = (this.currentSlide - 1 + this.heroSlides.length) % this.heroSlides.length;
+        },
+
+        goToSlide(idx) {
+            this.currentSlide = idx;
+        },
+
+        categories: [
+            {
+                id:'all',
+                name:'All',
+                label:'Full Menu',
+                img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=120&q=80'
+            },
+            {
+                id:'pizza',
+                name:'Pizza',
+                label:'Specialty Pizzas',
+                img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=120&q=80'
+            },
+            {
+                id:'specials',
+                name:'Specials',
+                label:'Classy Specials',
+                img:'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=120&q=80'
+            },
+            {
+                id:'donair',
+                name:'Donair',
+                label:'Donair & Shawarma',
+                img:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=120&q=80'
+            },
+            {
+                id:'burgers',
+                name:'Burgers',
+                label:'Burgers',
+                img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=120&q=80'
+            },
+            {
+                id:'combos',
+                name:'Combos',
+                label:'Combo Deals',
+                img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=120&q=80'
+            },
+        ],
+        items: [],
+
+        async initData() {
+            this.startHeroTimer();
+            this.loadCustomerSession();
+            try {
+                // Fetch dynamic settings from database
+                fetch('/api/index.php?action=settings')
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d.settings) this.storeSettings = d.settings;
+                    }).catch(e => console.log('Settings fallback'));
+
+                // Fetch menu items from API (MySQL/SQLite)
+                const res = await fetch('/api/index.php?action=menu');
+                const data = await res.json();
+                if (data.items && data.items.length > 0) {
+                    this.items = data.items.map(item => ({
+                        id:          item.id,
+                        name:        item.name,
+                        section:     item.section,
+                        category:    item.category_id || 'pizza',
+                        description: item.description,
+                        minPrice:    parseFloat(item.min_price),
+                        variants:    item.variants || [],
+                        image:       item.image || null,
+                        badge:       item.badge,
+                    }));
+                } else {
+                    // Fallback to static JSON
+                    const res2 = await fetch('/data/menu.json');
+                    const data2 = await res2.json();
+                    this.items = data2.map((item, idx) => ({
+                        id:          item.Id || `item-${idx}`,
+                        name:        item.Name,
+                        section:     item.Section,
+                        category:    'pizza',
+                        description: item.Description,
+                        minPrice:    parseFloat(item.MinPrice || 12.99),
+                        variants:    item.Variants || [],
+                        image:       item.Image || null,
+                        badge:       null,
+                    }));
+                }
+            } catch(e) {
+                console.error('Menu load failed:', e);
+            }
+        },
+
+        get filteredItems() {
+            return this.items.filter(item => {
+                const catOk    = this.activeCategory === 'all' || item.category === this.activeCategory;
+                const q        = this.searchQuery.toLowerCase().trim();
+                const searchOk = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    (item.description && item.description.toLowerCase().includes(q));
+                return catOk && searchOk;
+            });
+        },
+
+        get cartTotalCount() {
+            return this.cart.reduce((s, i) => s + i.qty, 0);
+        },
+
+        get cartSubtotal() {
+            return this.cart.reduce((s, i) => s + i.price * i.qty, 0);
+        },
+
+        getCategoryPlaceholder(cat) {
+            const map = {
+                pizza:   'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80',
+                burgers: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80',
+                donair:  'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=80',
+                combos:  'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=500&q=80',
+                specials:'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=500&q=80',
+            };
+            return map[cat] || map.pizza;
+        },
+
+        openProductDetails(item) {
+            this.selectedItem    = item;
+            this.selectedVariant = (item.variants && item.variants.length > 0)
+                ? item.variants[0]
+                : { VariantName: 'Standard', Price: item.minPrice };
+            this.itemQuantity    = 1;
+            this.currentView     = 'product';
+            this.isCartOpen      = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        closeProductDetails() {
+            this.currentView = 'home';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        getItemCartQty(item) {
+            return this.cart.filter(c => c.name === item.name).reduce((sum, c) => sum + c.qty, 0);
+        },
+
+        increaseItemQty(item) {
+            const variant = (item.variants && item.variants.length > 0) ? item.variants[0] : null;
+            const size    = variant ? variant.VariantName : 'Standard';
+            const price   = variant ? variant.Price : item.minPrice;
+            const existing = this.cart.find(c => c.name === item.name && c.size === size);
+            if (existing) {
+                existing.qty++;
+            } else {
+                this.cart.push({
+                    name: item.name,
+                    size,
+                    price,
+                    qty: 1,
+                    image: item.image || this.getCategoryPlaceholder(item.category),
+                    category: item.category
+                });
+            }
+            this.cartAddedToast = item.name;
+            setTimeout(() => { this.cartAddedToast = ''; }, 2000);
+        },
+
+        decreaseItemQty(item) {
+            const idx = this.cart.findLastIndex ? this.cart.findLastIndex(c => c.name === item.name) : this.cart.findIndex(c => c.name === item.name);
+            if (idx >= 0) {
+                if (this.cart[idx].qty > 1) {
+                    this.cart[idx].qty--;
+                } else {
+                    this.cart.splice(idx, 1);
+                }
+            }
+        },
+
+        openCustomizer(item) {
+            this.openProductDetails(item);
+        },
+
+        quickAddToCart(item) {
+            const variant = (item.variants && item.variants.length > 0) ? item.variants[0] : null;
+            const price   = variant ? variant.Price : item.minPrice;
+            const size    = variant ? variant.VariantName : 'Standard';
+            const existing = this.cart.find(c => c.name === item.name && c.size === size);
+            if (existing) {
+                existing.qty++;
+            } else {
+                this.cart.push({
+                    name:     item.name,
+                    size,
+                    price,
+                    qty:      1,
+                    image:    item.image || this.getCategoryPlaceholder(item.category),
+                    category: item.category,
+                });
+            }
+            this.cartAddedToast = item.name;
+            setTimeout(() => { this.cartAddedToast = ''; }, 2500);
+        },
+
+        calculateDeliveryFee(address) {
+            if (this.checkoutForm.type !== 'delivery') {
+                this.deliveryFee = 0;
+                return;
+            }
+            if (!address || address.trim().length < 3) {
+                this.deliveryFee = 6;
+                return;
+            }
+            const postalMatch = address.match(/[A-Za-z]\d[A-Za-z]/);
+            if (!postalMatch) {
+                this.deliveryFee = 6;
+                return;
+            }
+            const fsa = postalMatch[0].toUpperCase();
+            const zones = {
+                'T2A': 6, 'T2B': 6, 'T2C': 6, 'T2E': 6, 'T2G': 6, 'T2H': 6,
+                'T2J': 6, 'T2K': 6, 'T2L': 6, 'T2M': 6, 'T2N': 6, 'T2P': 6,
+                'T2R': 6, 'T2S': 6, 'T2T': 6, 'T2V': 6, 'T2W': 6, 'T2X': 8,
+                'T2Y': 8, 'T2Z': 8, 'T3A': 8, 'T3B': 8, 'T3C': 8, 'T3E': 8,
+                'T3G': 8, 'T3H': 10, 'T3J': 8, 'T3K': 8, 'T3L': 10, 'T3M': 8,
+                'T3N': 8, 'T3P': 10, 'T3R': 10, 'T3S': 10, 'T1X': 12, 'T1Y': 10,
+            };
+            this.deliveryFee = zones[fsa] !== undefined ? zones[fsa] : 10;
+        },
+
+        addToCartFromCustomizer() {
+            const price    = this.selectedVariant?.Price || this.selectedItem.minPrice;
+            const size     = this.selectedVariant?.VariantName || 'Standard';
+            const existing = this.cart.find(c => c.name === this.selectedItem.name && c.size === size);
+            if (existing) {
+                existing.qty += this.itemQuantity;
+            } else {
+                this.cart.push({
+                    name:     this.selectedItem.name,
+                    size,
+                    price,
+                    qty:      this.itemQuantity,
+                    image:    this.selectedItem.image || this.getCategoryPlaceholder(this.selectedItem.category),
+                    category: this.selectedItem.category,
+                });
+            }
+            this.cartAddedToast = this.selectedItem.name;
+            setTimeout(() => { this.cartAddedToast = ''; }, 2500);
+            this.isCartOpen = true;
+        },
+
+        increaseCartItem(idx) { this.cart[idx].qty++; },
+
+        decreaseCartItem(idx) {
+            if (this.cart[idx].qty > 1) this.cart[idx].qty--;
+            else this.cart.splice(idx, 1);
+        },
+
+        loadCustomerSession() {
+            const saved = localStorage.getItem('classypizza_customer');
+            if (saved) {
+                try {
+                    this.customerSession = JSON.parse(saved);
+                    // Pre-fill checkout with customer details
+                    if (this.customerSession) {
+                        this.checkoutForm.name = this.customerSession.name || '';
+                        this.checkoutForm.phone = this.customerSession.phone || '';
+                        this.checkoutForm.email = this.customerSession.email || '';
+                        this.checkoutForm.address = this.customerSession.address || '';
+                    }
+                } catch(e) {}
+            }
+        },
+
+        openAuthModal(mode = 'login') {
+            this.authMode = mode;
+            this.authError = '';
+            this.isAuthModalOpen = true;
+        },
+
+        async customerLogin() {
+            this.authError = '';
+            // Validate
+            if (!this.customerLoginForm.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.customerLoginForm.email)) {
+                this.authError = 'Please enter a valid email address.';
+                return;
+            }
+            if (!this.customerLoginForm.password || this.customerLoginForm.password.length < 6) {
+                this.authError = 'Password must be at least 6 characters.';
+                return;
+            }
+            this.isSubmittingAuth = true;
+            try {
+                const res = await fetch('/api/index.php?action=customer_login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(this.customerLoginForm)
+                });
+                const data = await res.json();
+                if (data.success && data.customer) {
+                    this.customerSession = data.customer;
+                    localStorage.setItem('classypizza_customer', JSON.stringify(data.customer));
+                    // Pre-fill checkout form
+                    this.checkoutForm.name = data.customer.name || '';
+                    this.checkoutForm.phone = data.customer.phone || '';
+                    this.checkoutForm.email = data.customer.email || '';
+                    this.checkoutForm.address = data.customer.address || '';
+                    this.isAuthModalOpen = false;
+                    this.customerLoginForm = { email: '', password: '' };
+                } else {
+                    this.authError = data.error || 'Invalid email or password';
+                }
+            } catch(e) {
+                this.authError = 'Connection error. Please try again.';
+            } finally {
+                this.isSubmittingAuth = false;
+            }
+        },
+
+        async customerRegister() {
+            this.authError = '';
+            // Validate
+            const rName  = (this.customerRegisterForm.name || '').trim();
+            const rEmail = (this.customerRegisterForm.email || '').trim();
+            const rPhone = (this.customerRegisterForm.phone || '').trim();
+            const rPass  = this.customerRegisterForm.password || '';
+            if (!rName || rName.length < 2) {
+                this.authError = 'Please enter your full name.';
+                return;
+            }
+            if (!rEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rEmail)) {
+                this.authError = 'Please enter a valid email address.';
+                return;
+            }
+            if (!rPhone || !/^\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}$/.test(rPhone)) {
+                this.authError = 'Please enter a valid 10-digit phone number.';
+                return;
+            }
+            if (!rPass || rPass.length < 6) {
+                this.authError = 'Password must be at least 6 characters.';
+                return;
+            }
+            this.isSubmittingAuth = true;
+            try {
+                const res = await fetch('/api/index.php?action=customer_register', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(this.customerRegisterForm)
+                });
+                const data = await res.json();
+                if (data.success && data.customer) {
+                    this.customerSession = data.customer;
+                    localStorage.setItem('classypizza_customer', JSON.stringify(data.customer));
+                    this.checkoutForm.name = data.customer.name || '';
+                    this.checkoutForm.phone = data.customer.phone || '';
+                    this.checkoutForm.email = data.customer.email || '';
+                    this.checkoutForm.address = data.customer.address || '';
+                    this.isAuthModalOpen = false;
+                    this.customerRegisterForm = { name: '', email: '', phone: '', password: '', address: '' };
+                } else {
+                    this.authError = data.error || 'Failed to register account.';
+                }
+            } catch(e) {
+                this.authError = 'Connection error. Please try again.';
+            } finally {
+                this.isSubmittingAuth = false;
+            }
+        },
+
+        customerLogout() {
+            localStorage.removeItem('classypizza_customer');
+            this.customerSession = null;
+            this.isProfileModalOpen = false;
+        },
+
+        async openProfileModal() {
+            if (!this.customerSession) return;
+            this.profileFeedback = '';
+            this.profileForm = {
+                name: this.customerSession.name || '',
+                phone: this.customerSession.phone || '',
+                address: this.customerSession.address || '',
+                new_password: ''
+            };
+            this.isProfileModalOpen = true;
+
+            // Load customer profile and orders from API
+            try {
+                const res = await fetch(`/api/index.php?action=customer_profile&id=${this.customerSession.id}`);
+                const data = await res.json();
+                if (data.success) {
+                    this.customerOrders = data.orders || [];
+                }
+            } catch(e) {}
+        },
+
+        async updateCustomerProfile() {
+            this.profileFeedback = '';
+            try {
+                const res = await fetch('/api/index.php?action=customer_profile', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        id: this.customerSession.id,
+                        name: this.profileForm.name,
+                        phone: this.profileForm.phone,
+                        address: this.profileForm.address,
+                        new_password: this.profileForm.new_password
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    this.customerSession.name = this.profileForm.name;
+                    this.customerSession.phone = this.profileForm.phone;
+                    this.customerSession.address = this.profileForm.address;
+                    localStorage.setItem('classypizza_customer', JSON.stringify(this.customerSession));
+                    this.profileFeedback = 'Profile updated successfully!';
+                    this.profileForm.new_password = '';
+                } else {
+                    this.profileFeedback = data.error || 'Failed to update profile.';
+                }
+            } catch(e) {
+                this.profileFeedback = 'Connection error. Please try again.';
+            }
+        },
+
+        triggerCheckout() {
+            this.isCartOpen = false;
+            this.checkoutErrors = {};
+            // Pre-fill customer info if logged in
+            if (this.customerSession) {
+                this.checkoutForm.name = this.customerSession.name || this.checkoutForm.name;
+                this.checkoutForm.phone = this.customerSession.phone || this.checkoutForm.phone;
+                this.checkoutForm.email = this.customerSession.email || this.checkoutForm.email;
+                this.checkoutForm.address = this.customerSession.address || this.checkoutForm.address;
+            }
+            // Calculate delivery fee if address already filled
+            if (this.checkoutForm.type === 'delivery' && this.checkoutForm.address) {
+                this.calculateDeliveryFee(this.checkoutForm.address);
+            }
+            this.deliveryFee = this.checkoutForm.type === 'delivery' ? 6 : 0;
+            this.currentView = 'checkout';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        async submitOnlineOrder() {
+            // Form validation
+            this.checkoutErrors = {};
+            const nameVal = (this.checkoutForm.name || '').trim();
+            const phoneVal = (this.checkoutForm.phone || '').trim();
+            const emailVal = (this.checkoutForm.email || '').trim();
+            const addrVal  = (this.checkoutForm.address || '').trim();
+
+            if (!nameVal || nameVal.length < 2) {
+                this.checkoutErrors.name = 'Please enter your full name (at least 2 characters).';
+            }
+            if (!phoneVal) {
+                this.checkoutErrors.phone = 'Phone number is required.';
+            } else if (!/^\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}$/.test(phoneVal)) {
+                this.checkoutErrors.phone = 'Please enter a valid 10-digit phone number.';
+            }
+            if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                this.checkoutErrors.email = 'Please enter a valid email address.';
+            }
+            if (this.checkoutForm.type === 'delivery' && (!addrVal || addrVal.length < 8)) {
+                this.checkoutErrors.address = 'Please enter your full Calgary delivery address.';
+            }
+            if (Object.keys(this.checkoutErrors).length > 0) return;
+
+            this.isSubmittingOrder = true;
+            try {
+                const subtotal = this.cartSubtotal;
+                const tax = 0;
+                const fee = this.checkoutForm.type === 'delivery' ? (this.deliveryFee > 0 ? this.deliveryFee : 6) : 0;
+                const total = parseFloat((subtotal + fee).toFixed(2));
+
+                const payload = {
+                    customer_name:    nameVal,
+                    customer_phone:   phoneVal,
+                    customer_email:   emailVal || (this.customerSession?.email || ''),
+                    customer_id:      this.customerSession?.id || null,
+                    delivery_type:    this.checkoutForm.type,
+                    delivery_address: this.checkoutForm.type === 'delivery' ? addrVal : '',
+                    order_notes:      this.checkoutForm.notes,
+                    items:            this.cart,
+                    subtotal:         subtotal,
+                    tax:              tax,
+                    delivery_fee:     fee,
+                    discount:         0,
+                    total:            total,
+                    payment_method:   this.checkoutForm.payment,
+                };
+
+                const res = await fetch('/api/index.php?action=orders', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    this.confirmedOrder = {
+                        order_number:     data.order_number,
+                        customer_name:    nameVal,
+                        customer_phone:   phoneVal,
+                        delivery_type:    this.checkoutForm.type,
+                        delivery_address: this.checkoutForm.type === 'delivery' ? addrVal : 'Pickup at store (Calgary SE)',
+                        payment_method:   this.checkoutForm.payment,
+                        delivery_fee:     fee,
+                        total:            data.total,
+                        items:            JSON.parse(JSON.stringify(this.cart)),
+                    };
+                    this.cart = [];
+                    this.deliveryFee = 0;
+                    this.isCheckoutModalOpen = false;
+                    this.isConfirmationOpen = true;
+                } else {
+                    alert('Error placing order: ' + (data.error || 'Please try again'));
+                }
+            } catch(e) {
+                alert('Failed to place order. Please call us directly: (587) 601-5186');
+            } finally {
+                this.isSubmittingOrder = false;
+            }
+        }
+    }
+}
+</script>
+</body>
+</html>
