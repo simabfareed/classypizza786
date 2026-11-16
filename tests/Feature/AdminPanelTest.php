@@ -116,7 +116,7 @@ class AdminPanelTest extends TestCase
     {
         Livewire::test(Admin\Login::class)
             ->set('email', $this->admin()->email)
-            ->set('password', 'change-me')
+            ->set('password', 'definitely-wrong-password')
             ->call('login')
             ->assertHasErrors('email');
 
