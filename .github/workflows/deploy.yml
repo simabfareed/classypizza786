@@ -19,7 +19,7 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -27,9 +27,9 @@ jobs:
           extensions: mbstring, intl, gd, zip, bcmath, pdo_sqlite, exif
           coverage: none
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install Composer dependencies
@@ -57,7 +57,7 @@ jobs:
       name: production
       url: https://classypizza786.ca
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -65,9 +65,9 @@ jobs:
           extensions: mbstring, intl, gd, zip, bcmath, exif
           coverage: none
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install production dependencies
