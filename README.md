@@ -58,3 +58,31 @@ Run the tests with `php artisan test` (they use an in-memory SQLite database).
 - **admin**: everything, including Store Settings and Team.
 - **staff**: orders, customers, menu and marketing. No settings, team management or order deletion.
 - **customer**: storefront account only.
+
+## Deployment (Hostinger, automatic)
+
+Every push to `main` runs `.github/workflows/deploy.yml`:
+
+1. **Tests** — Composer + npm install, Vite build, `php artisan test`.
+2. **Deploy** (only if tests pass) — builds production `vendor/` and assets, uploads a
+   release over SSH, then `deploy/remote-deploy.sh` links the shared `.env` and
+   `storage/`, runs `migrate --force`, caches config/routes/views and atomically
+   switches `current` to the new release. The last 5 releases are kept.
+
+Pull requests run the tests only.
+
+Server layout (`~/domains/classypizza786.ca/`):
+
+| Path | Purpose |
+| --- | --- |
+| `public_html` → `app/current/public` | Web root (symlink) |
+| `app/current` → `app/releases/<id>` | Live release |
+| `app/shared/.env` | Production config — edit here, never committed |
+| `app/shared/storage/` | Uploads, logs, sessions (persist across deploys) |
+
+The server CLI PHP is 8.2, so always use `/opt/alt/php83/usr/bin/php artisan …`.
+
+**Rollback:** `ln -sfn ~/domains/classypizza786.ca/app/releases/<previous-id> ~/domains/classypizza786.ca/app/current`
+
+GitHub secrets used: `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY` (deploy-only key), `SSH_KNOWN_HOSTS`.
+You can also trigger a deploy manually from **Actions → Test & Deploy → Run workflow**.

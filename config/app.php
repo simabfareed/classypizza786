@@ -123,4 +123,20 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Initial Admin Account
+    |--------------------------------------------------------------------------
+    |
+    | Used by AdminUserSeeder. Read through config (not env()) so it still
+    | works when the configuration is cached in production.
+    |
+    */
+
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Classy Pizza Admin'),
+        'email' => env('ADMIN_EMAIL', 'classypizza7867@gmail.com'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
 ];
