@@ -1,0 +1,95 @@
+/* Shared design tokens for the storefront and the admin panel. */
+@import 'tailwindcss';
+
+@import '@fontsource/poppins/latin-300.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/caveat-brush/latin-400.css';
+
+@source '../views';
+@source '../../app/Livewire';
+@source '../../app/Enums';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+    --font-script: 'Caveat Brush', 'Comic Sans MS', cursive;
+
+    /* Tomato red — primary brand colour */
+    --color-tomato-50: #fdf3ef;
+    --color-tomato-100: #fbe3d9;
+    --color-tomato-200: #f5c1ad;
+    --color-tomato-300: #ee9a7d;
+    --color-tomato-400: #e2683f;
+    --color-tomato-500: #d14b22;
+    --color-tomato-600: #b8361b;
+    --color-tomato-700: #982a16;
+    --color-tomato-800: #7a2415;
+    --color-tomato-900: #5f1d12;
+
+    /* Saffron — buttons & accents */
+    --color-saffron-50: #fff9eb;
+    --color-saffron-100: #ffefc6;
+    --color-saffron-200: #ffdd88;
+    --color-saffron-300: #ffc94a;
+    --color-saffron-400: #fdb420;
+    --color-saffron-500: #f39b0b;
+    --color-saffron-600: #d77606;
+    --color-saffron-700: #b25309;
+
+    /* Neutrals */
+    --color-cream-50: #fbf8f4;
+    --color-cream-100: #f4efe8;
+    --color-cream-200: #ebe4da;
+    --color-cream-300: #ddd3c5;
+    --color-char-700: #33383d;
+    --color-char-800: #262a2e;
+    --color-char-900: #1c1f22;
+    --color-char-950: #131517;
+
+    /* Promo accents */
+    --color-espresso-600: #6b3220;
+    --color-espresso-700: #55271a;
+    --color-basil-500: #6aa443;
+    --color-basil-600: #568d35;
+    --color-basil-700: #44702a;
+
+    --shadow-card: 0 10px 30px -12px rgb(60 30 15 / 0.25);
+    --shadow-pop: 0 18px 40px -16px rgb(152 42 22 / 0.55);
+
+    --animate-spin-slow: spin 40s linear infinite;
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-fade-up: fade-up .5s ease-out both;
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+}
