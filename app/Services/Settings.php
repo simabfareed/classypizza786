@@ -34,7 +34,7 @@ class Settings
             'map_longitude' => '-113.9696688',
 
             // Contact & social
-            'phone_primary' => '+1 (587) 601-5186',
+            'phone_primary' => '+1 (587) 470-5778',
             'phone_secondary' => '+1 (587) 470-5777',
             'email' => 'classypizza7867@gmail.com',
             'facebook_url' => 'https://facebook.com/classypizza786',

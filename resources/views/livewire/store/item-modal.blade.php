@@ -9,12 +9,12 @@
             @php($item = $this->item)
             <div x-show="open"
                  x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-8 opacity-0 sm:scale-95"
-                 class="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[2rem] bg-cream-50 shadow-2xl sm:rounded-[2rem]">
-                <button type="button" @click="open = false" class="absolute right-4 top-4 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-char-900 shadow hover:bg-white" aria-label="Close">
+                 class="relative grid h-[min(92dvh,52rem)] max-h-[92vh] w-full max-w-2xl grid-rows-[minmax(0,1fr)_auto] overflow-clip rounded-t-[2rem] bg-cream-50 shadow-2xl sm:rounded-[2rem]">
+                <button type="button" @click="open = false" class="absolute right-4 top-4 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-char-900 shadow hover:bg-white" aria-label="Close customizer">
                     <x-icon name="x" />
                 </button>
 
-                <div class="overflow-y-auto">
+                <div class="min-h-0 overflow-y-auto overscroll-contain">
                     {{-- Header --}}
                     <div class="splatter relative flex flex-col items-center gap-5 bg-tomato-600 px-6 pb-8 pt-10 text-center text-white sm:flex-row sm:text-left">
                         <div class="size-40 shrink-0 overflow-hidden rounded-full bg-tomato-700 ring-8 ring-white/10 pizza-shadow sm:size-44">
@@ -106,7 +106,7 @@
                 </div>
 
                 {{-- Footer --}}
-                <div class="flex items-center gap-3 border-t border-cream-200 bg-white px-6 py-4">
+                <div class="flex min-w-0 items-center gap-3 border-t border-cream-200 bg-white px-6 py-4">
                     <div class="inline-flex items-center rounded-full bg-cream-100 p-1">
                         <button type="button" wire:click="decrement" class="grid size-10 place-items-center rounded-full bg-white shadow-sm hover:text-tomato-600" aria-label="Decrease quantity"><x-icon name="minus" class="size-4" /></button>
                         <span class="w-10 text-center font-semibold">{{ $quantity }}</span>

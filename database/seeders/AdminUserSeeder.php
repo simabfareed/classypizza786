@@ -30,7 +30,7 @@ class AdminUserSeeder extends Seeder
             'name' => config('app.admin.name'),
             'password' => $password,
             'role' => User::ROLE_ADMIN,
-            'phone' => '+1 (587) 601-5186',
+            'phone' => '+1 (587) 470-5778',
             'email_verified_at' => now(),
         ]);
     }

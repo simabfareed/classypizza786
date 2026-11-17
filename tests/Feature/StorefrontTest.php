@@ -116,6 +116,19 @@ class StorefrontTest extends TestCase
         $this->assertEquals(39.98, $line['line_total']);
     }
 
+    public function test_item_customiser_keeps_its_order_button_fixed_and_can_be_closed(): void
+    {
+        Livewire::test(ItemModal::class)
+            ->dispatch('open-item', id: $this->item('try-twin-create-your-own')->id)
+            ->assertSet('open', true)
+            ->assertSee('h-[min(92dvh,52rem)]', false)
+            ->assertSee('grid-rows-[minmax(0,1fr)_auto]', false)
+            ->assertSee('overflow-clip', false)
+            ->assertSee('min-h-0 overflow-y-auto overscroll-contain', false)
+            ->assertSee('flex min-w-0 items-center gap-3', false)
+            ->assertSee('aria-label="Close customizer"', false);
+    }
+
     public function test_topping_minimum_and_extra_charges(): void
     {
         $twin = $this->item('try-twin-create-your-own');

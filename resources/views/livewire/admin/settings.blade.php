@@ -11,7 +11,7 @@
         ],
         'contact' => [
             $field('phone_primary', 'Main phone'), $field('phone_secondary', 'Second phone'), $field('email', 'Email', 'email'),
-            $field('whatsapp_number', 'WhatsApp number', 'text', 'Digits with country code, e.g. 15876015186'),
+            $field('whatsapp_number', 'WhatsApp number', 'text', 'Digits with country code, e.g. 15874705778'),
             $field('facebook_url', 'Facebook URL', 'url', null, 'https://facebook.com/…'), $field('instagram_url', 'Instagram URL', 'url', null, 'https://instagram.com/…'),
             $field('tiktok_url', 'TikTok URL', 'url', null, 'https://tiktok.com/@…'),
         ],
