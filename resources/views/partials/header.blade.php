@@ -42,7 +42,7 @@
 
             <livewire:store.cart-button />
 
-            <button type="button" class="grid size-10 place-items-center rounded-full text-white hover:bg-white/10 lg:hidden"
+            <button type="button" class="grid size-10 place-items-center rounded-full text-white hover:bg-white/10"
                     @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
                 <x-icon name="menu" x-show="!menuOpen" />
                 <x-icon name="x" x-show="menuOpen" x-cloak />
@@ -50,9 +50,9 @@
         </div>
     </div>
 
-    {{-- Mobile navigation --}}
+    {{-- Expandable navigation --}}
     <div x-show="menuOpen" x-cloak x-transition.opacity.duration.150ms @click.outside="menuOpen = false"
-         class="absolute inset-x-0 top-full border-t border-white/10 bg-tomato-700 shadow-xl lg:hidden">
+         class="absolute inset-x-0 top-full border-t border-white/10 bg-tomato-700 shadow-xl">
         <nav class="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6" aria-label="Mobile">
             @foreach ($links as $link)
                 <a href="{{ route($link['route']) }}" wire:navigate @click="menuOpen = false"

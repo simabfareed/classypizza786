@@ -79,6 +79,8 @@ class StorefrontTest extends TestCase
             ->assertSee('Pepperoni')
             ->assertSee('Try Twin')
             ->assertDontSee('btn-saffron btn-sm hidden sm:inline-flex', false)
+            ->assertSee('aria-label="Toggle menu"', false)
+            ->assertSee('class="absolute inset-x-0 top-full border-t border-white/10 bg-tomato-700 shadow-xl"', false)
             ->assertSee('class="btn-saffron mt-2"', false);
         $this->get('/menu?q=donair')->assertSee('Donair Pizza')->assertDontSee('Caesar Salad');
     }
