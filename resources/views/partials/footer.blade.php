@@ -3,8 +3,8 @@
     $hours = app(\App\Services\StoreHours::class);
 @endphp
 <footer class="torn-top relative mt-0 bg-char-900 pt-20 text-cream-200">
-    <div class="mx-auto grid max-w-7xl gap-12 px-4 pb-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div class="space-y-5">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-8 px-4 pb-14 sm:px-6 md:grid-cols-2 md:gap-12 lg:grid-cols-4 lg:px-8">
+        <div class="min-w-0 space-y-5">
             <x-logo />
             <p class="max-w-xs text-sm leading-relaxed text-cream-200/70">
                 We combine our passion for food with fresh, high-quality ingredients — hand-stretched pizza, crispy wings,
@@ -22,9 +22,9 @@
             @endif
         </div>
 
-        <div>
+        <div class="min-w-0">
             <h3 class="font-display text-xl uppercase tracking-wide text-white">Contact</h3>
-            <ul class="mt-5 space-y-4 text-sm">
+            <ul class="mt-5 min-w-0 space-y-4 text-sm">
                 <li class="flex gap-3">
                     <x-icon name="map-pin" class="mt-0.5 size-4 shrink-0 text-saffron-400" />
                     <a href="{{ $store->mapsUrl() }}" target="_blank" rel="noopener" class="hover:text-white">{{ $store->fullAddress() }}</a>
@@ -38,19 +38,19 @@
                     @endif
                 @endforeach
                 @if (filled($store->get('email')))
-                    <li class="flex gap-3">
+                    <li class="flex min-w-0 gap-3">
                         <x-icon name="mail" class="mt-0.5 size-4 shrink-0 text-saffron-400" />
-                        <a href="mailto:{{ $store->get('email') }}" class="hover:text-white">{{ $store->get('email') }}</a>
+                        <a href="mailto:{{ $store->get('email') }}" class="break-all hover:text-white sm:break-normal">{{ $store->get('email') }}</a>
                     </li>
                 @endif
             </ul>
         </div>
 
-        <div>
+        <div class="min-w-0">
             <h3 class="font-display text-xl uppercase tracking-wide text-white">Opening Hours</h3>
             <ul class="mt-5 space-y-2.5 text-sm">
                 @foreach ($hours->summary() as $days => $time)
-                    <li class="flex justify-between gap-4 border-b border-white/5 pb-2.5">
+                    <li class="flex justify-start gap-2 border-b border-white/5 pb-2.5">
                         <span class="text-cream-200/70">{{ $days }}</span>
                         <span class="font-medium text-white">{{ $time }}</span>
                     </li>
@@ -62,7 +62,7 @@
             </p>
         </div>
 
-        <div>
+        <div class="min-w-0">
             <h3 class="font-display text-xl uppercase tracking-wide text-white">Order Online</h3>
             <p class="mt-5 text-sm text-cream-200/70">Pickup or delivery — straight from our kitchen to you.</p>
             <ul class="mt-4 space-y-2 text-sm">

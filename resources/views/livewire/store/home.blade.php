@@ -83,15 +83,15 @@
     <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <h2 class="section-title swoosh mx-auto block w-fit">Classy Pizza Menu</h2>
 
-        <div class="scrollbar-none -mx-4 mt-12 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-7">
+        <div class="scrollbar-none -mx-4 mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-4 lg:grid-cols-7">
             @foreach ($this->categories as $category)
                 <a href="{{ route('menu', ['category' => $category->slug]) }}" wire:navigate wire:key="cat-{{ $category->id }}"
                    @class([
-                       'group flex w-32 shrink-0 snap-start flex-col items-center gap-3 rounded-3xl px-3 pb-5 pt-6 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:bg-tomato-600 sm:w-auto',
+                       'group flex w-32 shrink-0 snap-start flex-col items-center gap-2 rounded-3xl px-3 pb-2 pt-3 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:bg-tomato-600 sm:w-auto sm:gap-3 sm:pb-5 sm:pt-6',
                        'bg-tomato-600' => $loop->first,
                        'bg-white' => ! $loop->first,
                    ])>
-                    <span class="size-20 overflow-hidden rounded-full bg-cream-200 ring-4 ring-cream-100 transition duration-500 group-hover:rotate-12">
+                    <span class="size-16 overflow-hidden rounded-full bg-cream-200 ring-4 ring-cream-100 transition duration-500 group-hover:rotate-12 sm:size-20">
                         @if ($category->image_url)
                             <img src="{{ $category->image_url }}" alt="" class="size-full object-cover" loading="lazy">
                         @else
@@ -110,59 +110,59 @@
 
     {{-- ================= PROMO GRID ================= --}}
     <section id="deals" class="mx-auto max-w-7xl scroll-mt-8 px-4 py-14 sm:px-6 lg:px-8">
-        <div class="grid gap-5 lg:grid-cols-12">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-1 sm:gap-5 lg:grid-cols-12">
             {{-- Pickup & delivery hotline --}}
-            <div class="splatter relative isolate overflow-hidden rounded-3xl bg-tomato-600 p-8 text-white lg:col-span-5" style="background-size: 520px; background-position: -40px 20px;">
+            <div class="splatter relative isolate overflow-hidden rounded-3xl bg-tomato-600 p-3 text-white sm:p-8 lg:col-span-5" style="background-size: 520px; background-position: -40px 20px;">
                 <div class="absolute -bottom-10 -left-10 -z-10 hidden size-52 rounded-full bg-tomato-700/70 sm:block"></div>
                 <x-icon name="truck" class="absolute bottom-8 left-8 -z-10 hidden size-28 text-saffron-400 sm:block" stroke="1.4" />
                 <div class="text-left sm:ml-auto sm:max-w-[15rem]">
                     <p class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-300">Pickup &amp; delivery</p>
-                    <h3 class="display-title mt-2 text-5xl">Fast &amp; Fresh</h3>
-                    <p class="mt-3 text-sm text-white/80">Order online and pick up in {{ $store->get('pickup_eta') }} minutes, or get it delivered hot to your door.</p>
-                    <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-saffron-300">Hotline</p>
-                    <a href="{{ $store->telLink() }}" class="font-display text-3xl tracking-wide hover:text-saffron-300">{{ $store->get('phone_primary') }}</a>
+                    <h3 class="display-title mt-2 text-3xl sm:text-5xl">Fast &amp; Fresh</h3>
+                    <p class="mt-3 text-xs text-white/80 sm:text-sm">Order online and pick up in {{ $store->get('pickup_eta') }} minutes, or get it delivered hot to your door.</p>
+                    <p class="mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-saffron-300 sm:mt-6 sm:text-[11px]">Hotline</p>
+                    <a href="{{ $store->telLink() }}" class="whitespace-nowrap font-display text-lg tracking-wide hover:text-saffron-300 sm:text-3xl">{{ $store->get('phone_primary') }}</a>
                 </div>
             </div>
 
             {{-- Build your own --}}
-            <div class="relative isolate overflow-hidden rounded-3xl bg-saffron-400 p-8 text-char-900 lg:col-span-7">
+            <div class="relative isolate overflow-hidden rounded-3xl bg-saffron-400 p-3 text-char-900 sm:p-8 lg:col-span-7">
                 <div class="relative z-10 max-w-xs">
-                    <h3 class="display-title text-5xl leading-[0.95] text-char-900">Make pizza <br><span class="text-tomato-600">your way</span></h3>
-                    <ol class="mt-5 space-y-1.5 font-display text-lg uppercase tracking-wide">
+                    <h3 class="display-title text-3xl leading-[0.95] text-char-900 sm:text-5xl">Make pizza <br><span class="text-tomato-600">your way</span></h3>
+                    <ol class="mt-3 space-y-1 font-display text-sm uppercase tracking-wide sm:mt-5 sm:space-y-1.5 sm:text-lg">
                         <li><span class="text-tomato-600">1.</span> Pick your size</li>
                         <li><span class="text-tomato-600">2.</span> Choose your toppings</li>
                         <li><span class="text-tomato-600">3.</span> We bake it fresh</li>
                     </ol>
                     @if ($this->buildYourOwn)
-                        <button type="button" @click="$dispatch('open-item', { id: {{ $this->buildYourOwn->id }} })" class="btn-tomato btn-sm mt-6">Build yours <x-icon name="arrow-right" class="size-4" /></button>
+                        <button type="button" @click="$dispatch('open-item', { id: {{ $this->buildYourOwn->id }} })" class="btn-tomato btn-sm mt-4 px-3 text-[10px] sm:mt-6 sm:px-4 sm:text-xs">Build yours <x-icon name="arrow-right" class="size-4" /></button>
                     @endif
                 </div>
                 @if ($this->buildYourOwn?->image_url)
-                    <img src="{{ $this->buildYourOwn->image_url }}" alt="" class="pizza-shadow absolute -right-16 top-1/2 size-72 -translate-y-1/2 rounded-full object-cover ring-8 ring-saffron-300 sm:-right-6 sm:size-80" loading="lazy">
+                    <img src="{{ $this->buildYourOwn->image_url }}" alt="" class="pizza-shadow absolute -right-5 top-1/2 size-10 -translate-y-1/2 rounded-full object-cover ring-4 ring-saffron-300 sm:-right-6 sm:size-80 sm:ring-8" loading="lazy">
                 @endif
             </div>
 
             {{-- Offers from the admin panel --}}
             @foreach ($this->offers as $offer)
                 @php([$bg, $accent, $button] = $themes[$offer->theme] ?? $themes['red'])
-                <div wire:key="offer-{{ $offer->id }}" class="relative isolate flex min-h-72 flex-col overflow-hidden rounded-3xl p-7 {{ $bg }} lg:col-span-4">
+                <div wire:key="offer-{{ $offer->id }}" class="relative isolate flex min-h-48 flex-col overflow-hidden rounded-3xl p-3 sm:min-h-72 sm:p-7 lg:col-span-4 {{ $bg }}">
                     @if ($offer->price_label)
-                        <span class="absolute left-5 top-5 grid size-20 -rotate-12 place-items-center rounded-full bg-saffron-400 text-center leading-none text-char-900 shadow-lg">
-                            <span><span class="block text-[10px] font-bold uppercase">Only</span><span class="font-display text-2xl">{{ $offer->price_label }}</span></span>
+                        <span class="absolute left-2 top-2 grid size-12 -rotate-12 place-items-center rounded-full bg-saffron-400 text-center leading-none text-char-900 shadow-lg sm:left-5 sm:top-5 sm:size-20">
+                            <span><span class="block text-[8px] font-bold uppercase sm:text-[10px]">Only</span><span class="font-display text-sm sm:text-2xl">{{ $offer->price_label }}</span></span>
                         </span>
                     @endif
-                    <div @class(['relative z-10', 'ml-auto max-w-[58%] text-right' => $offer->price_label, 'max-w-[62%]' => ! $offer->price_label])>
+                    <div @class(['relative z-10', 'ml-auto max-w-[62%] text-right sm:max-w-[58%]' => $offer->price_label, 'max-w-[62%]' => ! $offer->price_label])>
                         @if ($offer->eyebrow)
-                            <p class="font-script text-xl {{ $accent }}">{{ $offer->eyebrow }}</p>
+                            <p class="font-script text-base sm:text-xl {{ $accent }}">{{ $offer->eyebrow }}</p>
                         @endif
-                        <h3 class="display-title text-4xl">{{ $offer->title }}</h3>
+                        <h3 class="display-title text-2xl sm:text-4xl">{{ $offer->title }}</h3>
                         @if ($offer->subtitle)
-                            <p class="mt-2 text-sm opacity-80">{{ $offer->subtitle }}</p>
+                            <p class="mt-2 text-xs opacity-80 sm:text-sm">{{ $offer->subtitle }}</p>
                         @endif
                     </div>
-                    <div class="relative z-10 mt-auto flex max-w-[70%] flex-wrap items-center gap-2 pt-6">
+                    <div class="relative z-10 mt-auto flex max-w-[75%] flex-wrap items-center gap-1 pt-4 sm:max-w-[70%] sm:gap-2 sm:pt-6">
                         @if ($offer->menuItem)
-                            <button type="button" @click="$dispatch('open-item', { id: {{ $offer->menu_item_id }} })" class="btn btn-sm {{ $button }}">Order now</button>
+                            <button type="button" @click="$dispatch('open-item', { id: {{ $offer->menu_item_id }} })" class="btn btn-sm px-2 text-[9px] sm:px-4 sm:text-xs {{ $button }}">Order now</button>
                         @endif
                         @if ($offer->badge_text)
                             <span class="chip bg-black/15">{{ $offer->badge_text }}</span>
@@ -180,7 +180,7 @@
     <section class="torn-top bg-white pb-20 pt-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="section-title swoosh mx-auto block w-fit">Our Best Sellers</h2>
-            <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-14 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
                 @foreach ($this->bestSellers as $item)
                     <x-menu-card :item="$item" :highlight="$loop->index === 1" wire:key="best-{{ $item->id }}" />
                 @endforeach

@@ -4,7 +4,7 @@
     $max = $item->max_price;
 @endphp
 {{-- Round-plate product card. Hover (or $highlight) shows the red brush-stroke treatment. --}}
-<article {{ $attributes->merge(['class' => 'group relative isolate flex flex-col items-center px-5 pb-6 pt-6 text-center']) }}>
+<article {{ $attributes->merge(['class' => 'group relative isolate flex flex-col items-center px-2 py-4 text-center sm:px-5 sm:py-6']) }}>
     <div @class([
         'brush-card absolute inset-0 -z-10 bg-tomato-600 transition duration-300',
         'opacity-100' => $highlight,
@@ -12,7 +12,7 @@
     ])></div>
 
     <button type="button" @click="$dispatch('open-item', { id: {{ $item->id }} })" class="relative block focus:outline-none" aria-label="View {{ $item->name }}">
-        <span class="block size-36 overflow-hidden rounded-full bg-cream-200 shadow-[0_18px_30px_-12px_rgb(60_20_0/0.5)] ring-4 ring-white transition duration-500 group-hover:rotate-12 group-hover:scale-105 sm:size-40">
+        <span class="block size-28 overflow-hidden rounded-full bg-cream-200 shadow-[0_18px_30px_-12px_rgb(60_20_0/0.5)] ring-4 ring-white transition duration-500 group-hover:rotate-12 group-hover:scale-105 sm:size-40">
             @if ($item->image_url)
                 <img src="{{ $item->image_url }}" alt="{{ $item->name }}" class="size-full object-cover" loading="lazy">
             @else
@@ -25,7 +25,7 @@
     </button>
 
     <h3 @class([
-        'mt-5 font-display text-lg uppercase tracking-wide transition',
+        'mt-4 font-display text-sm uppercase tracking-wide transition sm:mt-5 sm:text-lg',
         'text-white' => $highlight,
         'text-char-900 group-hover:text-white group-focus-within:text-white' => ! $highlight,
     ])>{{ $item->name }}</h3>
@@ -37,7 +37,7 @@
     ])>{{ $item->description ?: $item->category?->label }}</p>
 
     <p @class([
-        'mt-3 font-semibold transition',
+        'mt-2 text-sm font-semibold transition sm:mt-3 sm:text-base',
         'text-saffron-300' => $highlight,
         'text-tomato-600 group-hover:text-saffron-300 group-focus-within:text-saffron-300' => ! $highlight,
     ])>
@@ -47,7 +47,7 @@
     @if ($item->is_available)
         <button type="button" @click="$dispatch('add-item', { id: {{ $item->id }} })"
                 @class([
-                    'btn btn-sm mt-4 transition',
+                    'btn btn-sm mt-3 px-2 text-[10px] transition sm:mt-4 sm:px-4 sm:text-xs',
                     'bg-basil-500 text-white hover:bg-basil-600' => $highlight,
                     'bg-saffron-400 text-char-900 hover:bg-saffron-300 group-hover:bg-basil-500 group-hover:text-white group-focus-within:bg-basil-500 group-focus-within:text-white' => ! $highlight,
                 ])>

@@ -35,7 +35,7 @@
                         <p class="mt-6 max-w-lg text-sm text-char-700/70">{{ $section->description }}</p>
                     @endif
                 </div>
-                <div class="mt-10 grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="mt-10 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4">
                     @foreach ($section->menuItems as $item)
                         <x-menu-card :item="$item" wire:key="item-{{ $item->id }}" class="rounded-3xl bg-white/60" />
                     @endforeach
