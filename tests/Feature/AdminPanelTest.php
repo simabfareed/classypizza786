@@ -112,6 +112,17 @@ class AdminPanelTest extends TestCase
         $this->get(route('admin.subscribers.export'))->assertOk()->assertHeader('content-type', 'text/csv; charset=UTF-8');
     }
 
+    public function test_admin_sidebar_scrolls_independently_from_page_content(): void
+    {
+        $this->actingAs($this->admin())
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('overflow-y-auto overscroll-contain bg-char-900', false)
+            ->assertSee('class="flex-1 space-y-6 px-3 py-4"', false)
+            ->assertSee('href="'.route('admin.categories').'"', false)
+            ->assertSee('href="'.route('admin.orders.index').'"', false);
+    }
+
     public function test_admin_can_log_in_and_customer_cannot(): void
     {
         Livewire::test(Admin\Login::class)

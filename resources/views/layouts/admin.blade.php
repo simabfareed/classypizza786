@@ -41,7 +41,7 @@
     <div x-cloak x-show="sidebar" x-transition.opacity @click="sidebar = false" class="fixed inset-0 z-40 bg-char-950/60 lg:hidden"></div>
 
     {{-- Sidebar --}}
-    <aside class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-char-900 transition-transform duration-200 lg:translate-x-0"
+    <aside class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col overflow-y-auto overscroll-contain bg-char-900 transition-transform duration-200 lg:translate-x-0"
            :class="sidebar && 'translate-x-0'">
         <div class="flex h-16 shrink-0 items-center justify-between px-5">
             <a href="{{ route('admin.dashboard') }}" wire:navigate><x-logo compact /></a>
@@ -50,7 +50,7 @@
             </button>
         </div>
 
-        <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-4">
+        <nav class="flex-1 space-y-6 px-3 py-4">
             @foreach ($nav as [$section, $links])
                 <div>
                     <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">{{ $section }}</p>
@@ -74,7 +74,7 @@
         </nav>
 
         {{-- Business information (kept at the bottom of the sidebar) --}}
-        <div class="m-3 rounded-2xl bg-white/5 p-4 text-xs text-white/60 ring-1 ring-white/10">
+        <div class="m-3 shrink-0 rounded-2xl bg-white/5 p-4 text-xs text-white/60 ring-1 ring-white/10">
             <div class="flex items-center justify-between">
                 <p class="font-semibold text-white">{{ settings('store_name') }}</p>
                 @if (settings()->bool('accepting_orders'))
