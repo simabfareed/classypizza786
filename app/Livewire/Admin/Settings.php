@@ -99,9 +99,8 @@ class Settings extends Component
             'values.allow_scheduled_orders' => 'boolean',
             'values.pickup_eta' => ['required', 'regex:/^\d{1,3}(-\d{1,3})?$/'],
             'values.delivery_eta' => ['required', 'regex:/^\d{1,3}(-\d{1,3})?$/'],
-            'values.delivery_fee' => 'required|numeric|min:0|max:999',
+            'values.delivery_fee' => 'required|numeric|min:6|max:999',
             'values.min_order' => 'required|numeric|min:0|max:9999',
-            'values.free_delivery_over' => 'required|numeric|min:0|max:9999',
             'values.delivery_area_note' => 'nullable|string|max:255',
             'values.gst_rate' => 'required|numeric|min:0|max:30',
             'values.schedule_days_ahead' => 'required|integer|min:0|max:30',
@@ -160,9 +159,10 @@ class Settings extends Component
         foreach (self::BOOLEANS as $key) {
             $payload[$key] = (bool) $payload[$key];
         }
-        foreach (['delivery_fee', 'min_order', 'free_delivery_over'] as $key) {
+        foreach (['delivery_fee', 'min_order'] as $key) {
             $payload[$key] = number_format((float) $payload[$key], 2, '.', '');
         }
+        $payload['free_delivery_over'] = '0.00';
         $payload['opening_hours'] = collect($this->hours)->map(fn ($h) => [
             'open' => (string) $h['open'],
             'close' => (string) $h['close'],

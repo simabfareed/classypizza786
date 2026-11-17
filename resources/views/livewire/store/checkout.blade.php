@@ -43,7 +43,7 @@
                             <span class="grid size-8 place-items-center rounded-full bg-tomato-600 text-base text-white">1</span> Pickup or delivery?
                         </h2>
                         <div class="mt-5 grid gap-3 sm:grid-cols-2">
-                            @foreach (['pickup' => ['store', 'Pickup', 'Ready in '.$store->get('pickup_eta').' min · '.$store->get('store_address')], 'delivery' => ['truck', 'Delivery', 'Approx. '.$store->get('delivery_eta').' min · '.($store->float('delivery_fee') > 0 ? money($store->float('delivery_fee')).' fee' : 'Free delivery')]] as $type => [$icon, $label, $hint])
+                            @foreach (['pickup' => ['store', 'Pickup', 'Ready in '.$store->get('pickup_eta').' min · '.$store->get('store_address')], 'delivery' => ['truck', 'Delivery', 'Approx. '.$store->get('delivery_eta').' min · '.money(max(6, $store->float('delivery_fee'))).' fee']] as $type => [$icon, $label, $hint])
                                 @if (in_array($type, $fulfillments, true))
                                     <label class="cursor-pointer">
                                         <input type="radio" wire:model.live="fulfillment" value="{{ $type }}" class="peer sr-only">
@@ -60,46 +60,9 @@
                         </div>
                         @error('fulfillment') <p class="field-error">{{ $message }}</p> @enderror
 
-                        {{-- When --}}
-                        <div class="mt-6">
-                            <p class="field-label">When?</p>
-                            <div class="flex flex-wrap gap-2">
-                                <label class="cursor-pointer">
-                                    <input type="radio" wire:model.live="when" value="asap" class="peer sr-only" @disabled(! $isOpen)>
-                                    <span class="inline-flex items-center gap-2 rounded-full border-2 border-cream-300 bg-white px-4 py-2 text-sm font-semibold transition peer-checked:border-char-900 peer-checked:bg-char-900 peer-checked:text-white peer-disabled:opacity-40">
-                                        <x-icon name="flame" class="size-4" /> As soon as possible
-                                    </span>
-                                </label>
-                                @if ($store->bool('allow_scheduled_orders') || ! $isOpen)
-                                    <label class="cursor-pointer">
-                                        <input type="radio" wire:model.live="when" value="later" class="peer sr-only">
-                                        <span class="inline-flex items-center gap-2 rounded-full border-2 border-cream-300 bg-white px-4 py-2 text-sm font-semibold transition peer-checked:border-char-900 peer-checked:bg-char-900 peer-checked:text-white">
-                                            <x-icon name="calendar" class="size-4" /> Schedule for later
-                                        </span>
-                                    </label>
-                                @endif
-                            </div>
-                            @unless ($isOpen)
-                                <p class="mt-2 text-xs text-saffron-700">We're closed right now — schedule your order and we'll have it ready.</p>
-                            @endunless
-
-                            @if ($when === 'later')
-                                <div class="mt-3 max-w-sm">
-                                    <label for="scheduledFor" class="sr-only">Pickup / delivery time</label>
-                                    <select id="scheduledFor" wire:model="scheduledFor" class="field">
-                                        <option value="">Choose a time…</option>
-                                        @foreach ($this->slots as $day => $times)
-                                            <optgroup label="{{ $day }}">
-                                                @foreach ($times as $value => $label)
-                                                    <option value="{{ $value }}">{{ $day }} · {{ $label }}</option>
-                                                @endforeach
-                                            </optgroup>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            @endif
-                            @error('scheduledFor') <p class="field-error">{{ $message }}</p> @enderror
-                        </div>
+                        @unless ($isOpen)
+                            <p class="mt-5 rounded-xl bg-saffron-50 px-4 py-3 text-sm text-saffron-800">We're closed right now. Please place your order during opening hours.</p>
+                        @endunless
                     </section>
 
                     {{-- 2. Contact --}}
@@ -248,7 +211,7 @@
                                 <div class="flex justify-between text-basil-600"><dt>Discount</dt><dd>-{{ money($this->totals['discount']) }}</dd></div>
                             @endif
                             @if ($fulfillment === 'delivery')
-                                <div class="flex justify-between"><dt class="text-char-700">Delivery fee</dt><dd>{{ $this->totals['delivery_fee'] > 0 ? money($this->totals['delivery_fee']) : 'Free' }}</dd></div>
+                                <div class="flex justify-between"><dt class="text-char-700">Delivery fee</dt><dd>{{ money($this->totals['delivery_fee']) }}</dd></div>
                             @endif
                             @if ($this->totals['tax'] > 0)
                                 <div class="flex justify-between"><dt class="text-char-700">GST ({{ rtrim(rtrim(number_format($this->totals['gst_rate'], 2), '0'), '.') }}%)</dt><dd>{{ money($this->totals['tax']) }}</dd></div>
@@ -265,7 +228,7 @@
                                 <p class="mb-3 rounded-xl bg-saffron-50 px-3 py-2 text-xs text-saffron-700">Minimum order is {{ money($this->totals['min_order']) }} before tax.</p>
                             @endunless
                             <button type="submit" class="btn-tomato w-full py-4 text-base" wire:loading.attr="disabled"
-                                    @disabled(! $store->bool('accepting_orders') || ! $this->totals['meets_minimum'])>
+                                    @disabled(! $store->bool('accepting_orders') || ! $isOpen || ! $this->totals['meets_minimum'])>
                                 <span wire:loading.remove wire:target="placeOrder">Place order · {{ money($this->totals['total']) }}</span>
                                 <span wire:loading wire:target="placeOrder">Placing your order…</span>
                             </button>

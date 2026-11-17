@@ -53,7 +53,7 @@ class Settings
             'delivery_enabled' => '1',
             'pickup_eta' => '20-25',
             'delivery_eta' => '30-45',
-            'delivery_fee' => '0.00',
+            'delivery_fee' => '6.00',
             'min_order' => '25.00',
             'free_delivery_over' => '0.00',
             'delivery_area_note' => 'We deliver across Calgary SE and nearby neighbourhoods.',

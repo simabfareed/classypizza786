@@ -251,12 +251,7 @@ class Cart
         $minOrder = $this->settings->float('min_order');
 
         if ($fulfillment === 'delivery') {
-            $deliveryFee = $this->settings->float('delivery_fee');
-            $freeOver = $this->settings->float('free_delivery_over');
-
-            if ($freeOver > 0 && $subtotal >= $freeOver) {
-                $deliveryFee = 0.0;
-            }
+            $deliveryFee = max(6.0, $this->settings->float('delivery_fee'));
         }
 
         $gstRate = $this->settings->float('gst_rate');

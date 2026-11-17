@@ -92,8 +92,8 @@
                 <div class="mt-6 grid gap-5 sm:grid-cols-2">
                     @foreach ([
                         ['pickup_eta', 'Pickup ready in (minutes)', '20-25'], ['delivery_eta', 'Delivery time (minutes)', '30-45'],
-                        ['delivery_fee', 'Delivery fee ($)', '0.00'], ['min_order', 'Minimum order subtotal ($)', '0 = none'],
-                        ['free_delivery_over', 'Free delivery over ($)', '0 = off'], ['gst_rate', 'GST rate (%)', '0 = no GST'],
+                        ['delivery_fee', 'Delivery fee ($)', 'Minimum 6.00'], ['min_order', 'Minimum order subtotal ($)', '0 = none'],
+                        ['gst_rate', 'GST rate (%)', '0 = no GST'],
                         ['schedule_days_ahead', 'Schedule up to (days ahead)', '7'], ['currency_symbol', 'Currency symbol', '$'],
                     ] as [$key, $label, $ph])
                         <div>

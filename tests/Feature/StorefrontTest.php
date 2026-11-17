@@ -201,6 +201,27 @@ class StorefrontTest extends TestCase
         $this->assertEquals(12.58, $totals['total']);
     }
 
+    public function test_delivery_fee_is_at_least_six_dollars_and_never_free(): void
+    {
+        app(Settings::class)->set(['delivery_fee' => '0.00', 'free_delivery_over' => '1.00']);
+        $this->addSimpleItem();
+
+        $this->assertEquals(6.00, app(Cart::class)->totals('delivery')['delivery_fee']);
+
+        app(Settings::class)->set(['delivery_fee' => '8.50']);
+        $this->assertEquals(8.50, app(Cart::class)->totals('delivery')['delivery_fee']);
+    }
+
+    public function test_delivery_fee_migration_updates_existing_store_settings(): void
+    {
+        app(Settings::class)->set(['delivery_fee' => '0.00', 'free_delivery_over' => '50.00']);
+
+        (require database_path('migrations/2026_11_17_000200_set_minimum_delivery_fee.php'))->up();
+
+        $this->assertDatabaseHas('settings', ['key' => 'delivery_fee', 'value' => '6.00']);
+        $this->assertDatabaseHas('settings', ['key' => 'free_delivery_over', 'value' => '0.00']);
+    }
+
     public function test_orders_require_the_minimum_subtotal_for_pickup_and_delivery(): void
     {
         app(Settings::class)->set(['min_order' => '25.00']);
@@ -300,19 +321,23 @@ class StorefrontTest extends TestCase
         $this->assertSame(15, Coupon::where('code', 'SAVE20')->value('used_count'));
     }
 
-    public function test_asap_orders_are_rejected_while_closed_but_scheduling_works(): void
+    public function test_checkout_has_no_customer_scheduling_and_closed_orders_are_blocked(): void
     {
         $this->travelTo(CarbonImmutable::parse('2026-11-11 08:00:00', 'America/Edmonton')); // before 11am
         $this->addSimpleItem();
 
-        $component = $this->fillGuest(Livewire::test(Checkout::class))->assertSet('when', 'later');
+        $this->get(route('checkout'))
+            ->assertOk()
+            ->assertDontSee('When?')
+            ->assertDontSee('As soon as possible')
+            ->assertDontSee('Schedule for later')
+            ->assertDontSee('Pickup / delivery time')
+            ->assertSee('Please place your order during opening hours.');
 
-        $component->set('when', 'asap')->call('placeOrder')->assertHasErrors('scheduledFor');
-
-        $slot = array_key_first(app(StoreHours::class)->slots()->first());
-        $component->set('when', 'later')->set('scheduledFor', $slot)->call('placeOrder')->assertHasNoErrors();
-
-        $this->assertNotNull(Order::sole()->scheduled_for);
+        $this->fillGuest(Livewire::test(Checkout::class))
+            ->call('placeOrder')
+            ->assertHasErrors('cart');
+        $this->assertSame(0, Order::count());
     }
 
     public function test_orders_cannot_be_placed_when_online_ordering_is_paused(): void

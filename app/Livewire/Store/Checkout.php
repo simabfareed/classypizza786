@@ -26,10 +26,6 @@ class Checkout extends Component
 {
     public string $fulfillment = 'pickup';
 
-    public string $when = 'asap';          // asap | later
-
-    public string $scheduledFor = '';
-
     public string $name = '';
 
     public string $phone = '';
@@ -56,16 +52,12 @@ class Checkout extends Component
 
     public string $password_confirmation = '';
 
-    public function mount(Cart $cart, StoreHours $hours): void
+    public function mount(Cart $cart): void
     {
         $this->fulfillment = $cart->fulfillment();
         $this->couponInput = (string) $cart->couponCode();
 
         // Customer details start empty (placeholders only) — even when signed in.
-
-        if (! $hours->isOpen()) {
-            $this->when = 'later';
-        }
     }
 
     #[On('cart-updated')]
@@ -127,20 +119,12 @@ class Checkout extends Component
         return app(Cart::class)->totals($this->fulfillment);
     }
 
-    #[Computed]
-    public function slots()
-    {
-        return app(StoreHours::class)->slots();
-    }
-
     protected function rules(): array
     {
         $guestCreating = ! Auth::check() && $this->createAccount;
 
         return [
             'fulfillment' => ['required', Rule::in(app(Cart::class)->availableFulfillments())],
-            'when' => ['required', Rule::in(['asap', 'later'])],
-            'scheduledFor' => [Rule::requiredIf($this->when === 'later'), 'nullable', 'string'],
             'name' => ['required', 'string', 'max:100'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^[+()\d\s.-]{10,}$/'],
             'email' => array_filter(['required', 'email:rfc', 'max:191', $guestCreating ? Rule::unique('users', 'email') : null]),
@@ -160,13 +144,12 @@ class Checkout extends Component
             'phone.regex' => 'Please enter a valid phone number.',
             'postalCode.regex' => 'Please enter a valid postal code (e.g. T2A 0A7).',
             'email.unique' => 'An account with this email already exists — please sign in instead.',
-            'scheduledFor.required' => 'Please choose a time for your order.',
         ];
     }
 
     protected function validationAttributes(): array
     {
-        return ['postalCode' => 'postal code', 'scheduledFor' => 'time', 'paymentMethod' => 'payment method'];
+        return ['postalCode' => 'postal code', 'paymentMethod' => 'payment method'];
     }
 
     public function placeOrder(OrderPlacer $placer, Settings $settings)
@@ -200,11 +183,10 @@ class Checkout extends Component
                 'delivery_instructions' => $this->deliveryInstructions,
                 'notes' => $this->notes,
                 'payment_method' => $this->paymentMethod,
-                'scheduled_for' => $this->when === 'later' ? $this->scheduledFor : null,
             ], $user);
         } catch (ValidationException $e) {
             // Map service-level keys onto this form's field names.
-            $map = ['scheduled_for' => 'scheduledFor', 'postal_code' => 'postalCode'];
+            $map = ['scheduled_for' => 'cart', 'postal_code' => 'postalCode'];
 
             foreach ($e->errors() as $key => $messages) {
                 foreach ($messages as $message) {

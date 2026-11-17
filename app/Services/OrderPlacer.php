@@ -137,6 +137,12 @@ class OrderPlacer
             throw ValidationException::withMessages(['fulfillment' => ucfirst($fulfillment).' is currently unavailable.']);
         }
 
+        if (! $this->hours->isOpen()) {
+            throw ValidationException::withMessages([
+                'cart' => 'We are closed right now — please place your order during opening hours.',
+            ]);
+        }
+
         if (filled($scheduledFor)) {
             $valid = $this->hours->slots()->flatMap(fn ($times) => array_keys($times))->contains($scheduledFor);
 
@@ -147,10 +153,5 @@ class OrderPlacer
             return;
         }
 
-        if (! $this->hours->isOpen()) {
-            throw ValidationException::withMessages([
-                'scheduled_for' => 'We are closed right now — please schedule your order for a later time.',
-            ]);
-        }
     }
 }

@@ -282,12 +282,15 @@ class AdminPanelTest extends TestCase
 
         Livewire::test(Admin\Settings::class)
             ->set('values.delivery_fee', '4.5')
+            ->call('save')
+            ->assertHasErrors('values.delivery_fee')
+            ->set('values.delivery_fee', '6.5')
             ->set('values.accepting_orders', false)
             ->set('hours.sunday.closed', true)
             ->call('save')
             ->assertHasNoErrors();
 
-        $this->assertSame('4.50', settings('delivery_fee'));
+        $this->assertSame('6.50', settings('delivery_fee'));
         $this->assertFalse(settings()->bool('accepting_orders'));
         $this->assertTrue(json_decode(settings('opening_hours'), true)['sunday']['closed']);
     }

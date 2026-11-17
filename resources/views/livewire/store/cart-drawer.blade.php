@@ -90,7 +90,7 @@
                         <div class="flex justify-between text-basil-600"><dt>Discount ({{ $totals['coupon']->code }})</dt><dd>-{{ money($totals['discount']) }}</dd></div>
                     @endif
                     @if ($fulfillment === 'delivery')
-                        <div class="flex justify-between"><dt class="text-char-700">Delivery</dt><dd>{{ $totals['delivery_fee'] > 0 ? money($totals['delivery_fee']) : 'Free' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-char-700">Delivery</dt><dd>{{ money($totals['delivery_fee']) }}</dd></div>
                     @endif
                     @if ($totals['tax'] > 0)
                         <div class="flex justify-between"><dt class="text-char-700">GST</dt><dd>{{ money($totals['tax']) }}</dd></div>
