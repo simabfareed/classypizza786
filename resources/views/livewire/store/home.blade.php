@@ -83,15 +83,15 @@
     <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <h2 class="section-title swoosh mx-auto block w-fit">Classy Pizza Menu</h2>
 
-        <div class="scrollbar-none -mx-4 mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-4 lg:grid-cols-7">
+        <div class="scrollbar-none -mx-4 mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-4 lg:grid-cols-7">
             @foreach ($this->categories as $category)
                 <a href="{{ route('menu', ['category' => $category->slug]) }}" wire:navigate wire:key="cat-{{ $category->id }}"
                    @class([
-                       'group flex min-h-36 w-32 shrink-0 snap-start flex-col items-center gap-2 rounded-3xl px-3 pb-2 pt-3 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:bg-tomato-600 sm:min-h-0 sm:w-auto sm:gap-3 sm:pb-5 sm:pt-6',
+                       'group flex min-h-36 w-32 shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-3xl px-3 pb-2 pt-3 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:bg-tomato-600 sm:min-h-0 sm:w-auto sm:gap-3 sm:pb-5 sm:pt-6',
                        'bg-tomato-600' => $loop->first,
                        'bg-white' => ! $loop->first,
                    ])>
-                    <span class="size-16 overflow-hidden rounded-full bg-cream-200 ring-4 ring-cream-100 transition duration-500 group-hover:rotate-12 sm:size-20">
+                    <span class="size-20 overflow-hidden rounded-full bg-cream-200 ring-4 ring-cream-100 transition duration-500 group-hover:rotate-12">
                         @if ($category->image_url)
                             <img src="{{ $category->image_url }}" alt="" class="size-full object-cover" loading="lazy">
                         @else
@@ -109,7 +109,7 @@
     </section>
 
     {{-- ================= PROMO GRID ================= --}}
-    <section id="deals" class="mx-auto max-w-7xl scroll-mt-8 px-4 py-14 sm:px-6 lg:px-8">
+    <section id="deals" class="mx-auto max-w-7xl scroll-mt-8 px-4 pb-14 pt-6 sm:px-6 sm:py-14 lg:px-8">
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-1 sm:gap-5 lg:grid-cols-12">
             {{-- Pickup & delivery hotline --}}
             <div class="splatter relative isolate overflow-hidden rounded-3xl bg-tomato-600 p-3 text-white sm:p-8 lg:col-span-5" style="background-size: 520px; background-position: -40px 20px;">
