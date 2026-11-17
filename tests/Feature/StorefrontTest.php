@@ -82,6 +82,10 @@ class StorefrontTest extends TestCase
             ->assertSee('aria-label="Toggle menu"', false)
             ->assertSee('class="absolute inset-x-0 top-full border-t border-white/10 bg-tomato-700 shadow-xl"', false)
             ->assertSee('class="btn-saffron mt-2"', false);
+        $this->get('/menu')
+            ->assertSee('flex h-full flex-col', false)
+            ->assertSee('min-h-[2.5em]', false)
+            ->assertSee('mt-auto pt-2', false);
         $this->get('/menu?q=donair')->assertSee('Donair Pizza')->assertDontSee('Caesar Salad');
     }
 

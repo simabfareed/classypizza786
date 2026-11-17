@@ -4,7 +4,7 @@
     $max = $item->max_price;
 @endphp
 {{-- Round-plate product card. Hover (or $highlight) shows the red brush-stroke treatment. --}}
-<article {{ $attributes->merge(['class' => 'group relative isolate flex flex-col items-center px-2 py-4 text-center sm:px-5 sm:py-6']) }}>
+<article {{ $attributes->merge(['class' => 'group relative isolate flex h-full flex-col items-center px-2 py-4 text-center sm:px-5 sm:py-6']) }}>
     <div @class([
         'brush-card absolute inset-0 -z-10 bg-tomato-600 transition duration-300',
         'opacity-100' => $highlight,
@@ -25,7 +25,7 @@
     </button>
 
     <h3 @class([
-        'mt-4 font-display text-sm uppercase tracking-wide transition sm:mt-5 sm:text-lg',
+        'mt-4 min-h-[2.5em] font-display text-sm uppercase tracking-wide transition sm:mt-5 sm:text-lg',
         'text-white' => $highlight,
         'text-char-900 group-hover:text-white group-focus-within:text-white' => ! $highlight,
     ])>{{ $item->name }}</h3>
@@ -37,7 +37,7 @@
     ])>{{ $item->description ?: $item->category?->label }}</p>
 
     <p @class([
-        'mt-2 text-sm font-semibold transition sm:mt-3 sm:text-base',
+        'mt-auto pt-2 text-sm font-semibold transition sm:pt-3 sm:text-base',
         'text-saffron-300' => $highlight,
         'text-tomato-600 group-hover:text-saffron-300 group-focus-within:text-saffron-300' => ! $highlight,
     ])>

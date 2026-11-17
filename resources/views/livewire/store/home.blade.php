@@ -87,7 +87,7 @@
             @foreach ($this->categories as $category)
                 <a href="{{ route('menu', ['category' => $category->slug]) }}" wire:navigate wire:key="cat-{{ $category->id }}"
                    @class([
-                       'group flex w-32 shrink-0 snap-start flex-col items-center gap-2 rounded-3xl px-3 pb-2 pt-3 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:bg-tomato-600 sm:w-auto sm:gap-3 sm:pb-5 sm:pt-6',
+                       'group flex min-h-36 w-32 shrink-0 snap-start flex-col items-center gap-2 rounded-3xl px-3 pb-2 pt-3 text-center shadow-card transition duration-300 hover:-translate-y-1 hover:bg-tomato-600 sm:min-h-0 sm:w-auto sm:gap-3 sm:pb-5 sm:pt-6',
                        'bg-tomato-600' => $loop->first,
                        'bg-white' => ! $loop->first,
                    ])>
@@ -99,7 +99,7 @@
                         @endif
                     </span>
                     <span @class([
-                        'font-display text-sm uppercase tracking-wide transition group-hover:text-white',
+                        'flex min-h-[2.5em] items-center justify-center font-display text-sm uppercase tracking-wide transition group-hover:text-white',
                         'text-white' => $loop->first,
                         'text-char-900' => ! $loop->first,
                     ])>{{ $category->name }}</span>
@@ -145,7 +145,7 @@
             {{-- Offers from the admin panel --}}
             @foreach ($this->offers as $offer)
                 @php([$bg, $accent, $button] = $themes[$offer->theme] ?? $themes['red'])
-                <div wire:key="offer-{{ $offer->id }}" class="relative isolate flex min-h-48 flex-col overflow-hidden rounded-3xl p-3 sm:min-h-72 sm:p-7 lg:col-span-4 {{ $bg }}">
+                <div wire:key="offer-{{ $offer->id }}" class="relative isolate flex h-full min-h-48 flex-col overflow-hidden rounded-3xl p-3 sm:min-h-72 sm:p-7 lg:col-span-4 {{ $bg }}">
                     @if ($offer->price_label)
                         <span class="absolute left-2 top-2 grid size-12 -rotate-12 place-items-center rounded-full bg-saffron-400 text-center leading-none text-char-900 shadow-lg sm:left-5 sm:top-5 sm:size-20">
                             <span><span class="block text-[8px] font-bold uppercase sm:text-[10px]">Only</span><span class="font-display text-sm sm:text-2xl">{{ $offer->price_label }}</span></span>
@@ -222,7 +222,7 @@
             <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($this->testimonials as $testimonial)
                     <figure wire:key="t-{{ $testimonial->id }}" @class([
-                        'card p-6 transition duration-300 hover:rotate-0',
+                        'card h-full p-6 transition duration-300 hover:rotate-0',
                         'lg:-rotate-2' => $loop->index % 3 === 0,
                         'lg:translate-y-6 lg:rotate-1' => $loop->index % 3 === 1,
                         'lg:-rotate-1' => $loop->index % 3 === 2,
