@@ -42,12 +42,6 @@
 
             <livewire:store.cart-button />
 
-            <span class="mx-1 hidden h-6 w-px bg-white/25 sm:block"></span>
-
-            <a href="{{ route('menu') }}" wire:navigate class="btn-saffron btn-sm hidden sm:inline-flex">
-                <x-icon name="pizza" class="size-4" /> Order now
-            </a>
-
             <button type="button" class="grid size-10 place-items-center rounded-full text-white hover:bg-white/10 lg:hidden"
                     @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
                 <x-icon name="menu" x-show="!menuOpen" />

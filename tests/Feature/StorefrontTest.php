@@ -15,6 +15,7 @@ use App\Mail\OrderPlaced;
 use App\Models\Coupon;
 use App\Models\MenuItem;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Models\Subscriber;
 use App\Models\User;
 use App\Services\Cart;
@@ -73,8 +74,24 @@ class StorefrontTest extends TestCase
             $this->get($url)->assertOk();
         }
 
-        $this->get('/')->assertSee('Our Best Sellers')->assertSee('Pepperoni')->assertSee('Try Twin');
+        $this->get('/')
+            ->assertSee('Our Best Sellers')
+            ->assertSee('Pepperoni')
+            ->assertSee('Try Twin')
+            ->assertDontSee('btn-saffron btn-sm hidden sm:inline-flex', false)
+            ->assertSee('class="btn-saffron mt-2"', false);
         $this->get('/menu?q=donair')->assertSee('Donair Pizza')->assertDontSee('Caesar Salad');
+    }
+
+    public function test_legacy_store_phone_settings_are_replaced_by_migration(): void
+    {
+        Setting::updateOrCreate(['key' => 'phone_primary'], ['value' => '+1 (587) 601-5186']);
+        Setting::updateOrCreate(['key' => 'whatsapp_number'], ['value' => '15876015186']);
+
+        (require database_path('migrations/2026_11_17_000100_replace_legacy_store_phone.php'))->up();
+
+        $this->assertDatabaseHas('settings', ['key' => 'phone_primary', 'value' => '+1 (587) 470-5778']);
+        $this->assertDatabaseHas('settings', ['key' => 'whatsapp_number', 'value' => '15874705778']);
     }
 
     public function test_account_requires_login(): void
