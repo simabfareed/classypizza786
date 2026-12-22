@@ -1,5 +1,5 @@
 <div>
-    <x-page-hero eyebrow="Come say hi" title="Contact &amp; Hours" />
+    <x-page-hero eyebrow="Come say hi" title="Contact & Hours" />
 
     <div class="mx-auto grid max-w-7xl gap-8 px-4 pb-24 pt-6 sm:px-6 lg:grid-cols-3 lg:px-8">
         <div class="space-y-6 lg:col-span-1">

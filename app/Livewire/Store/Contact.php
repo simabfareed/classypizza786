@@ -7,7 +7,7 @@ use App\Services\StoreHours;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('Contact & Hours')]
+#[Title('Contact & Hours in Calgary')]
 class Contact extends Component
 {
     public function render(Settings $settings, StoreHours $hours)

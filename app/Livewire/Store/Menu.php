@@ -8,7 +8,7 @@ use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
-#[Title('Menu')]
+#[Title('Pizza Menu & Prices in Calgary')]
 class Menu extends Component
 {
     #[Url(as: 'category', except: '')]
